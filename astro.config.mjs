@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
+import sitemap from '@astrojs/sitemap';
 
 /**
  * Windows dev-server stability.
@@ -51,8 +52,15 @@ function isUnwatchable(candidate) {
 }
 
 export default defineConfig({
-  site: 'https://cellove.my',
-  integrations: [icon({ include: { ph: ['*'], 'simple-icons': ['instagram', 'facebook', 'tiktok', 'linkedin'] } })],
+  // Keep in step with SITE in src/lib/site.ts. The live origin is the www
+  // host: cellove.com.my redirects to it, and cellove.my does not resolve.
+  site: 'https://www.cellove.com.my',
+  integrations: [
+    // Match the canonical URLs in layouts/Base.astro, which drop the trailing
+    // slash. A sitemap URL that differs from the page's canonical is reported
+    // by Search Console as a duplicate rather than indexed.
+    sitemap({ serialize: (item) => ({ ...item, url: item.url.replace(/(.)\/$/, '$1') }) }),
+    icon({ include: { ph: ['*'], 'simple-icons': ['instagram', 'facebook', 'tiktok', 'linkedin'] } })],
   vite: {
     plugins: [tailwindcss()],
     server: {

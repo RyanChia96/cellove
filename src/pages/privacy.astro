@@ -3,11 +3,14 @@ import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Legal from '../components/Legal.astro';
 import Tbc from '../components/Tbc.astro';
+import { GA4_ID } from '../lib/site';
 
 // DRAFT FOR LEGAL REVIEW. Prepared against the Personal Data Protection Act
 // 2010 (Act 709). Not legal advice. Must be reviewed by a Malaysian lawyer
 // before publication, and re-reviewed if any analytics, advertising pixel or
 // booking system is added later.
+// Analytics wording switches on GA4_ID, matching the Cookie Policy.
+const analytics = Boolean(GA4_ID);
 const title = 'Privacy Policy | Cellove Wellness';
 const description =
   'How Cellove Wellness collects, uses and protects personal data, and your rights under the Personal Data Protection Act 2010.';
@@ -68,10 +71,20 @@ const description =
       may include your IP address, browser type and the pages you requested. These are used
       to keep the site running and secure, not to build a profile of you.
     </p>
+    {analytics ? (
+    <p>
+      <strong>Analytics runs only if you opt in.</strong> If you accept on the cookie banner,
+      we use Google Analytics to see which pages are read and whether the WhatsApp button is
+      used. Google processes this on our behalf, may store it outside Malaysia, and never
+      receives what you write to us. We use no advertising pixels. You can withdraw at any
+      time. See our <a href="/cookies">Cookie Policy</a>.
+    </p>
+    ) : (
     <p>
       <strong>This website sets no cookies and runs no analytics, advertising pixels or
       third-party trackers.</strong> See our <a href="/cookies">Cookie Policy</a>.
     </p>
+    )}
 
     <h2>4. Health information</h2>
     <p>
@@ -157,8 +170,7 @@ const description =
 
     <h2>12. Changes</h2>
     <p>
-      If we change this policy we will update the date at the top. If we ever add analytics,
-      advertising or online booking, we will update this policy and ask for your consent
+      If we change this policy we will update the date at the top. If we ever add {analytics ? 'advertising, online booking or other tracking' : 'analytics, advertising or online booking'}, we will update this policy and ask for your consent
       before any tracking begins.
     </p>
 

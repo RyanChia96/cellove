@@ -3,25 +3,41 @@ import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Legal from '../components/Legal.astro';
 import Tbc from '../components/Tbc.astro';
+import { GA4_ID } from '../lib/site';
 
 // DRAFT FOR LEGAL REVIEW.
 //
-// The "no cookies" statement is not boilerplate, it was verified: the source
-// contains no document.cookie, localStorage or sessionStorage use, no analytics
-// or advertising snippet, and the built HTML requests no third-party origin
-// (fonts are self-hosted). If that ever stops being true this page is wrong,
-// and a consent banner becomes necessary rather than optional.
+// The page has two states, switched by GA4_ID in lib/site.ts, so it can never
+// describe a site that behaves differently. With no ID the "no cookies"
+// statement is literally true: no cookie, analytics or third-party request.
+// With an ID, Google Analytics loads only after opt-in via
+// components/Consent.astro, and this page says so.
+const analytics = Boolean(GA4_ID);
 const title = 'Cookie Policy | Cellove Wellness';
-const description =
-  'This website sets no cookies and runs no analytics or advertising trackers. What that means, and what would change if it ever did.';
+const description = analytics
+  ? 'This website uses Google Analytics cookies only if you opt in, and no advertising trackers. What we use, why, and how to change your choice.'
+  : 'This website sets no cookies and runs no analytics or advertising trackers. What that means, and what would change if it ever did.';
 ---
 <Page title={title} description={description}>
   <PageHead
     eyebrow="Cookies"
     heading="Cookie Policy"
-    body="The short version: this website does not set cookies and does not track you."
+    body={analytics
+      ? 'The short version: we only use analytics cookies if you say yes, and never for advertising.'
+      : 'The short version: this website does not set cookies and does not track you.'}
   />
   <Legal>
+    {analytics ? (
+    <div class="callout">
+      <p>
+        <strong>Analytics cookies are set only if you opt in.</strong> If you accept, we use
+        Google Analytics to understand which pages are read. If you decline or ignore the
+        banner, Google Analytics is never loaded and nothing is set. We use no advertising
+        pixels, and you can change your choice at any time from <a href="#cookie-settings">Cookie
+        settings</a> in the footer.
+      </p>
+    </div>
+    ) : (
     <div class="callout">
       <p>
         <strong>This website sets no cookies.</strong> It runs no analytics, no advertising
@@ -29,6 +45,7 @@ const description =
         tell who you are unless you choose to contact us.
       </p>
     </div>
+    )}
 
     <h2>1. What cookies are</h2>
     <p>
@@ -39,6 +56,36 @@ const description =
     </p>
 
     <h2>2. What we use</h2>
+    {analytics ? (
+    <>
+      <h3>Strictly necessary</h3>
+      <p>
+        Your choice on the analytics banner is remembered in your browser&rsquo;s local storage
+        under the name <code>cellove-analytics-consent</code>, so we do not ask on every page.
+        It holds only the word &ldquo;granted&rdquo; or &ldquo;denied&rdquo; and is never sent to us.
+      </p>
+      <h3>Analytics, only with your consent</h3>
+      <p>
+        If you accept, Google Analytics 4, provided by Google, sets cookies named
+        <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>, which last up to two years. They tell
+        us how many people visit, which pages they read, roughly where they are (country or
+        city, not address), what device they use, and whether they tap the WhatsApp button.
+        Google Analytics does not store full IP addresses, and we have switched off all
+        advertising features, so the data is not used to target ads at you.
+      </p>
+      <p>
+        Analytics never sees what you type into the enquiry form or what you send us on
+        WhatsApp. Google processes this data on our behalf and may store it outside Malaysia.
+      </p>
+      <p>We still use:</p>
+      <ul>
+        <li>no Meta, TikTok or LinkedIn advertising pixel;</li>
+        <li>no session recording or heatmap tool;</li>
+        <li>no embedded fonts, maps or videos loaded from another company&rsquo;s servers. Our typefaces are served from our own site, so no font provider is told you visited.</li>
+      </ul>
+    </>
+    ) : (
+    <>
     <p>
       Nothing. This is a brochure website with no login, no basket and no personalisation, so
       there is nothing for a cookie to remember. We decided not to install analytics rather
@@ -55,6 +102,8 @@ const description =
       Because of this, there is no cookie banner. A banner that asks permission to do nothing
       would be noise.
     </p>
+    </>
+    )}
 
     <h2>3. Server logs</h2>
     <p>
@@ -75,13 +124,14 @@ const description =
     <h2>5. Managing cookies anyway</h2>
     <p>
       Every major browser lets you see and delete stored cookies and block them by site,
-      usually under privacy or site settings. Blocking cookies entirely will not affect
-      anything on this website, since we do not use them.
+      usually under privacy or site settings. {analytics
+        ? 'Blocking cookies will not affect anything on this website. To withdraw analytics consent, use Cookie settings in the footer: we stop collecting, delete the _ga cookies and stop loading Google Analytics.'
+        : 'Blocking cookies entirely will not affect anything on this website, since we do not use them.'}
     </p>
 
     <h2>6. If this changes</h2>
     <p>
-      If we later add analytics, advertising or an online booking system, we will update this
+      If we {analytics ? 'add advertising, an online booking system or any other tracking' : 'later add analytics, advertising or an online booking system'}, we will update this
       page, update the <a href="/privacy">Privacy Policy</a>, and ask for your consent before
       any non-essential cookie is set. Consent will be opt-in, refusing will be as easy as
       accepting, and nothing will be pre-ticked.
