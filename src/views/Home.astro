@@ -1,0 +1,29 @@
+---
+/** Homepage, shared by / and /zh. */
+import Page from '../layouts/Page.astro';
+import Hero from '../components/Hero.astro';
+import WhyUs from '../components/WhyUs.astro';
+import Philosophy from '../components/Philosophy.astro';
+import HealthBento from '../components/HealthBento.astro';
+import JournalTeaser from '../components/JournalTeaser.astro';
+import { getLang } from '../i18n';
+
+// MEDICAL AND LEGAL REVIEW REQUIRED. No outcome, efficacy or treatment claim is made.
+const meta = {
+  en: {
+    title: 'Doctor-led Cellular Wellness Centre in Malaysia | Cellove',
+    description: 'A doctor-led wellness centre in Kuala Lumpur, minutes from PJ. Cell technology, regenerative science and absorption science for informed health decisions.',
+  },
+  zh: {
+    title: '马来西亚医生主导的细胞健康中心 | Cellove',
+    description: '位于吉隆坡、距八打灵再也（PJ）仅数分钟车程的医生主导健康中心。以细胞技术、再生科学与吸收科学，帮助您做出知情的健康决定。',
+  },
+}[getLang(Astro.url)];
+---
+<Page title={meta.title} description={meta.description} overlayNav>
+  <Hero />
+  <WhyUs />
+  <Philosophy />
+  <HealthBento />
+  <JournalTeaser />
+</Page>

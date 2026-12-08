@@ -1,20 +1,41 @@
 ---
 /** Horizontal step rail. Scroll-snaps on narrow viewports, five columns at lg. */
-const steps = [
-  { n: '01', title: 'Understand', body: 'Your concerns, your goals, and the health background behind them.' },
-  { n: '02', title: 'Assess', body: 'Doctor-led assessment of your individual situation.' },
-  { n: '03', title: 'Map', body: 'Relevant science, cellular technology and delivery approaches considered together.' },
-  { n: '04', title: 'Personalise', body: 'An approach developed around your needs, not a standard package.' },
-  { n: '05', title: 'Support', body: 'Ongoing guidance and follow-up for as long as it is useful.' },
-];
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    heading: 'The Cellove Journey',
+    body: 'Five stages, each one informed by the last.',
+    steps: [
+      ['Understand', 'Your concerns, your goals, and the health background behind them.'],
+      ['Assess', 'Doctor-led assessment of your individual situation.'],
+      ['Map', 'Relevant science, cellular technology and delivery approaches considered together.'],
+      ['Personalise', 'An approach developed around your needs, not a standard package.'],
+      ['Support', 'Ongoing guidance and follow-up for as long as it is useful.'],
+    ],
+  },
+  zh: {
+    heading: 'Cellove 健康之旅',
+    body: '五个阶段，每一步都建立在上一步之上。',
+    steps: [
+      ['了解', '您的顾虑、您的目标，以及背后的健康背景。'],
+      ['评估', '由医生针对您的个人情况进行评估。'],
+      ['规划', '把相关科学、细胞技术与递送方式放在一起综合考虑。'],
+      ['个人化', '围绕您的需要制定方案，而不是标准套餐。'],
+      ['支持', '只要对您有帮助，我们就持续提供指导与跟进。'],
+    ],
+  },
+}[lang];
+const steps = t.steps.map(([title, body], i) => ({ n: `0${i + 1}`, title, body }));
 ---
 <section id="journey" style="background: var(--dark);">
   <div class="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-32">
     <h2 class="display max-w-[20ch] text-[2.1rem] sm:text-[2.6rem] lg:text-[2.9rem]" style="color: var(--on-dark);" data-reveal>
-      The Cellove Journey
+      {t.heading}
     </h2>
     <p class="mt-6 max-w-[48ch] text-[1.02rem] leading-relaxed" style="color: var(--on-dark-soft);" data-reveal>
-      Five stages, each one informed by the last.
+      {t.body}
     </p>
 
     <ol

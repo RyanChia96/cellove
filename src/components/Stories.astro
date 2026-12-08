@@ -8,8 +8,31 @@
  */
 import { Icon } from "astro-icon/components";
 import IconWhatsApp from "./IconWhatsApp.astro";
-import { WHATSAPP_HREF } from "../lib/site";
+import { whatsappHref } from "../lib/site";
 import { POSTERS } from "../lib/stories";
+import { getLang, href } from "../i18n";
+
+const lang = getLang(Astro.url);
+// The posters themselves are the client's English artwork and stay as they
+// are; only the words around them are translated.
+const t = {
+  en: {
+    eyebrow: "Testimonials",
+    heading: "What we have seen in our care.",
+    sr: "(opens full size in a new tab)",
+    note: "Tap a poster to view it full size. Individual results vary. Whether any approach suits you is decided in consultation with a doctor.",
+    start: "Start Your Cellove Journey",
+    wa: "Ask on WhatsApp",
+  },
+  zh: {
+    eyebrow: "真实见证",
+    heading: "我们在照护中所见。",
+    sr: "（在新分页中打开原尺寸图片）",
+    note: "点击海报可查看原尺寸（海报为英文）。个人效果因人而异。任何方案是否适合您，须由医生在咨询中决定。",
+    start: "开启您的 Cellove 之旅",
+    wa: "WhatsApp 咨询",
+  },
+}[lang];
 ---
 
 <section
@@ -24,13 +47,13 @@ import { POSTERS } from "../lib/stories";
         style="background: var(--beige-deep);"
         data-reveal
       >
-        Testimonials
+        {t.eyebrow}
       </p>
       <h2
         class="display mx-auto mt-5 max-w-[20ch] text-[2.1rem] leading-[1.14] sm:text-[2.6rem] lg:text-[3.1rem]"
         data-reveal
       >
-        What we have seen in our care.
+        {t.heading}
       </h2>
     </div>
 
@@ -54,7 +77,7 @@ import { POSTERS } from "../lib/stories";
               decoding="async"
               class="block h-auto w-full"
             />
-            <span class="sr-only">(opens full size in a new tab)</span>
+            <span class="sr-only">{t.sr}</span>
           </a>
         ))
       }
@@ -65,8 +88,7 @@ import { POSTERS } from "../lib/stories";
       style="color: var(--pencil);"
       data-reveal
     >
-      Tap a poster to view it full size. Individual results vary. Whether any
-      approach suits you is decided in consultation with a doctor.
+      {t.note}
     </p>
 
     <div
@@ -74,22 +96,22 @@ import { POSTERS } from "../lib/stories";
       data-reveal
     >
       <a
-        href="/contact"
+        href={href(lang, "/contact")}
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.9rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98]"
         style="background: var(--ink); color: var(--white);"
       >
-        Start Your Cellove Journey
+        {t.start}
         <Icon aria-hidden="true" name="ph:arrow-right" class="h-4 w-4" />
       </a>
       <a
-        href={WHATSAPP_HREF}
+        href={whatsappHref(lang)}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.9rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98]"
         style="border: 1px solid var(--ink); color: var(--ink);"
       >
         <IconWhatsApp class="h-4 w-4" />
-        Ask on WhatsApp
+        {t.wa}
       </a>
     </div>
   </div>

@@ -4,6 +4,8 @@
  * the Malaysian medical advertising notice.
  */
 import { Icon } from 'astro-icon/components';
+import { GA4_ID } from '../lib/site';
+import { getLang, href } from '../i18n';
 
 // Inline SVG, not <img>. An <img> is a separate document, so currentColor
 // cannot inherit the footer's colour and the icons render black.
@@ -13,24 +15,58 @@ const socials = [
   { name: 'TikTok', icon: 'simple-icons:tiktok', href: '#' },
   { name: 'LinkedIn', icon: 'simple-icons:linkedin', href: '#' },
 ];
-const cols = [
-  { head: 'Explore', links: [['Why Cellove', '/#why-us'], ['Our Science', '/science'], ['Health & Wellness', '/health']] },
-  { head: 'About', links: [['About Us', '/about'], ['The Cellove Journal', '/journal'], ['Contact Us', '/contact']] },
-  { head: 'Legal', links: [['Privacy Policy', '/privacy'], ['Terms of Service', '/terms'], ['Cookie Policy', '/cookies']] },
-];
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    cols: [
+      { head: 'Explore', links: [['Why Cellove', '/#why-us'], ['Our Science', '/science'], ['Health & Wellness', '/health']] },
+      { head: 'About', links: [['About Us', '/about'], ['The Cellove Journal', '/journal'], ['Contact Us', '/contact']] },
+      { head: 'Legal', links: [['Privacy Policy', '/privacy'], ['Terms of Service', '/terms'], ['Cookie Policy', '/cookies']] },
+    ],
+    cookieSettings: 'Cookie settings',
+    home: 'Cellove Wellness, home',
+    tagline: 'A doctor-led cellular wellness centre in Kuala Lumpur.',
+    follow: 'Follow',
+    notice: 'Information on this site is general and is not a diagnosis, a treatment recommendation, or a substitute for medical advice. Whether any approach is appropriate is decided through individual consultation. Health advertising in Malaysia is subject to the Medicine (Advertisement and Sale) Act 1956 and the requirements of the Medical Advertisements Board.',
+    legalNote: '',
+  },
+  zh: {
+    cols: [
+      { head: '探索', links: [['为何选择 Cellove', '/#why-us'], ['我们的科学', '/science'], ['健康与养生', '/health']] },
+      { head: '关于', links: [['关于我们', '/about'], ['Cellove 健康专栏', '/journal'], ['联系我们', '/contact']] },
+      // The legal pages are English only until the English drafts are signed off.
+      { head: '法律条款', links: [['隐私政策（英文）', '/privacy'], ['服务条款（英文）', '/terms'], ['Cookie 政策（英文）', '/cookies']] },
+    ],
+    cookieSettings: 'Cookie 设置',
+    home: 'Cellove Wellness 首页',
+    tagline: '位于吉隆坡、由医生主导的细胞健康中心。',
+    follow: '关注我们',
+    notice: '本网站信息仅供一般参考，不构成诊断、治疗建议，也不能替代医疗意见。任何方案是否适合您，须经个别咨询后决定。马来西亚的健康广告受《1956年药物（广告与销售）法令》及医药广告委员会的规定约束。',
+    legalNote: '法律条款目前仅提供英文版本。',
+  },
+}[lang];
+
+const cols = t.cols.map((c, i) => ({
+  head: c.head,
+  links: [
+    ...c.links.map(([label, to]) => [label, href(lang, to)]),
+    // Reopens the analytics consent choice (components/Consent.astro).
+    ...(i === 2 && GA4_ID ? [[t.cookieSettings, '#cookie-settings']] : []),
+  ],
+}));
 ---
 <footer class="ground-dark">
   <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:py-20">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-3">
-        <a href="/" class="flex items-center gap-2.5" aria-label="Cellove Wellness, home">
+        <a href={href(lang, '/')} class="flex items-center gap-2.5" aria-label={t.home}>
           <img src="/media/logo-white.svg" alt="Cellove Wellness" width="149" height="36" class="h-10 w-auto" />
         </a>
         <p class="mt-5 max-w-[34ch] text-[0.95rem] leading-relaxed" style="color: var(--on-dark-soft);">
-          A doctor-led cellular wellness centre in Kuala Lumpur.
+          {t.tagline}
         </p>
 
-        <p class="label mt-9">Follow</p>
+        <p class="label mt-9">{t.follow}</p>
         <ul class="mt-4 flex items-center gap-3">
           {socials.map((s) => (
             <li>
@@ -81,15 +117,12 @@ const cols = [
 
     <div class="mt-14 pt-8" style="border-top: 1px solid var(--on-dark-hairline);">
       <p class="max-w-[80ch] text-[0.78rem] leading-relaxed" style="color: var(--on-dark-muted);">
-        Information on this site is general and is not a diagnosis, a treatment
-        recommendation, or a substitute for medical advice. Whether any approach is
-        appropriate is decided through individual consultation. Health advertising in
-        Malaysia is subject to the Medicine (Advertisement and Sale) Act 1956 and the
-        requirements of the Medical Advertisements Board.
+        {t.notice}
       </p>
       <p class="mt-6 text-[0.78rem]" style="color: var(--on-dark-muted);">
         &copy; {new Date().getFullYear()} Cellove Wellness. Self Love Begins With Cell Love.
       </p>
+      {t.legalNote && <p class="mt-2 text-[0.78rem]" style="color: var(--on-dark-muted);">{t.legalNote}</p>}
     </div>
   </div>
 </footer>

@@ -1,0 +1,37 @@
+---
+/** Health & Wellness, shared by /health and /zh/health. */
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Stories from '../components/Stories.astro';
+import Health from '../components/Health.astro';
+import Journey from '../components/Journey.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getLang, href } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    title: 'Preventive Healthcare & Wellness in KL | Cellove Wellness',
+    description: 'Preventive healthcare at a doctor-led wellness centre in Kuala Lumpur: the areas of health people bring to Cellove, and how each case is followed through.',
+    eyebrow: 'Health & Wellness',
+    heading: 'What people come to us about.',
+    body: 'Whether any approach suits you is decided in consultation with a doctor, never from a list on a website.',
+    cta: { heading: 'Not sure which of these is yours?', body: 'That is a normal place to start. Tell us the symptom or the goal and we will take it from there.', label: 'Contact Us' },
+  },
+  zh: {
+    title: '吉隆坡预防保健与健康养生 | Cellove Wellness',
+    description: '吉隆坡医生主导健康中心的预防保健：大家带到 Cellove 的健康问题，以及我们如何跟进每一个个案。',
+    eyebrow: '健康与养生',
+    heading: '大家通常为了什么来找我们。',
+    body: '任何方案是否适合您，都由医生在咨询中决定，而不是凭网站上的一份清单。',
+    cta: { heading: '不确定哪一项与您有关？', body: '这是很正常的起点。告诉我们您的症状或目标，接下来交给我们。', label: '联系我们' },
+  },
+}[lang];
+---
+<Page title={t.title} description={t.description} formGround="beige">
+  <PageHead eyebrow={t.eyebrow} heading={t.heading} body={t.body} />
+  <Stories />
+  <Health />
+  <Journey />
+  <CtaBand heading={t.cta.heading} body={t.cta.body} label={t.cta.label} href={href(lang, '/contact')} />
+</Page>

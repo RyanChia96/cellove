@@ -13,7 +13,17 @@
  * The clip carries no audio track. It is a muted decorative loop, so an audio
  * stream would be bytes nobody can ever hear.
  */
-import { WHATSAPP_HREF } from '../lib/site';
+import { whatsappHref } from '../lib/site';
+import { getLang, href } from '../i18n';
+
+const lang = getLang(Astro.url);
+// "Cellove" keeps its gold underline in both languages. The Chinese line,
+// 爱自己，从 Cellove 开始 ("love yourself, starting with Cellove"), keeps the
+// brand word in Latin type rather than translating the cell/self pun away.
+const t = {
+  en: { h1a: '', h1b: '', h1c: '', body: 'Better health decisions begin with better understanding. Doctor-led care, guided by evidence rather than trend.', start: 'Start Your Journey', wa: 'WhatsApp Us' },
+  zh: { h1a: '爱自己，', h1b: '从 ', h1c: ' 开始', body: '更好的健康决定，源于更深入的理解。由医生主导，以证据而非潮流为依据。', start: '开启您的健康之旅', wa: 'WhatsApp 联系我们' },
+}[lang];
 ---
 <section
   class="relative flex items-center justify-center overflow-hidden"
@@ -49,9 +59,9 @@ import { WHATSAPP_HREF } from '../lib/site';
       style="color: #fff; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em;"
       data-reveal
     >
-      Self Love Begins<br />With <span class="hero-mark">Cellove<svg
+      {lang === 'zh' ? <>{t.h1a}<br />{t.h1b}</> : <>Self Love Begins<br />With </>}<span class="hero-mark">Cellove<svg
         viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"
-      ><path pathLength="1" d="M4 15 C 60 7, 120 5, 180 9 S 270 17, 296 8" /></svg></span>
+      ><path pathLength="1" d="M4 15 C 60 7, 120 5, 180 9 S 270 17, 296 8" /></svg></span>{t.h1c}
     </h1>
 
     <p
@@ -59,26 +69,25 @@ import { WHATSAPP_HREF } from '../lib/site';
       style="color: rgba(255,255,255,0.92);"
       data-reveal
     >
-      Better health decisions begin with better understanding. Doctor-led care,
-      guided by evidence rather than trend.
+      {t.body}
     </p>
 
     <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-3.5" data-reveal>
       <a
-        href="/contact"
+        href={href(lang, '/contact')}
         class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98]"
         style="background: #fff; color: var(--ink);"
       >
-        Start Your Journey
+        {t.start}
       </a>
       <a
-        href={WHATSAPP_HREF}
+        href={whatsappHref(lang)}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.95rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98]"
         style="border: 1px solid #fff; color: #fff;"
       >
-        WhatsApp Us
+        {t.wa}
       </a>
     </div>
   </div>

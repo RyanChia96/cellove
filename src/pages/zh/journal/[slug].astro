@@ -1,0 +1,10 @@
+---
+import View from '../../../views/Post.astro';
+import { getPosts, postSlug } from '../../../lib/journal';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('zh');
+  return posts.map((post) => ({ params: { slug: postSlug(post) }, props: { post } }));
+}
+---
+<View post={Astro.props.post} />

@@ -7,22 +7,27 @@
  */
 import { Icon } from 'astro-icon/components';
 import { getCards } from '../lib/journal';
+import { getLang, href } from '../i18n';
 
-const { cards } = await getCards(3);
+const lang = getLang(Astro.url);
+const { cards } = await getCards(3, lang);
+const t = {
+  en: { heading: 'The Cellove Journal.', body: 'Plain explanations of how cellular health works, written to be understood rather than to impress.', all: 'All writing' },
+  zh: { heading: 'Cellove 健康专栏', body: '用浅白的语言解释细胞健康如何运作。写来是为了让人看懂，而不是为了显得高深。', all: '全部文章' },
+}[lang];
 
 ---
 <section id="journal" class="ground-beige edge-top">
   <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 class="display max-w-[16ch] text-[2.1rem] sm:text-[2.6rem]" data-reveal>The Cellove Journal.</h2>
+        <h2 class="display max-w-[16ch] text-[2.1rem] sm:text-[2.6rem]" data-reveal>{t.heading}</h2>
         <p class="mt-5 max-w-[48ch] text-[1.02rem] leading-relaxed" data-reveal>
-          Plain explanations of how cellular health works, written to be understood
-          rather than to impress.
+          {t.body}
         </p>
       </div>
-      <a href="/journal" class="inline-flex items-center gap-2 text-[0.92rem] font-medium" style="color: var(--ink);" data-reveal>
-        All writing
+      <a href={href(lang, '/journal')} class="inline-flex items-center gap-2 text-[0.92rem] font-medium" style="color: var(--ink);" data-reveal>
+        {t.all}
         <Icon aria-hidden="true" name="ph:arrow-right" class="h-4 w-4" />
       </a>
     </div>

@@ -5,12 +5,36 @@
  * set; the entrance shot is taller than the rest and loses a little ceiling
  * and floor, never the logo.
  */
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    label: 'The clinic', heading: 'A calm place to talk things through.', where: 'Pavilion Damansara Heights, Kuala Lumpur.',
+    alts: [
+      'The clinic entrance: a curved white wall with the illuminated Cellove Wellness logo under a ring of light.',
+      'The lounge, with soft seating, glass-walled rooms and a window over the city.',
+      'A green armchair and a sheepskin rug in a quiet corner of the clinic.',
+      'A treatment room with two reclining armchairs and a window view.',
+    ],
+  },
+  zh: {
+    label: '我们的诊所', heading: '一个可以安心慢慢谈的地方。', where: '吉隆坡 Pavilion Damansara Heights。',
+    alts: [
+      '诊所入口：弧形白墙上亮着 Cellove Wellness 标志，上方是一圈灯光。',
+      '休息区：柔软的座椅、玻璃隔间，窗外是城市景色。',
+      '诊所安静一角的一张绿色扶手椅和一块羊皮地毯。',
+      '一间治疗室，设有两张可躺式扶手椅，窗外有景。',
+    ],
+  },
+}[lang];
+
 const photos = [
-  { src: '/media/clinic-entrance.webp', w: 608, h: 1080, pos: 'center 45%', alt: 'The clinic entrance: a curved white wall with the illuminated Cellove Wellness logo under a ring of light.' },
-  { src: '/media/clinic-lounge.webp', w: 810, h: 1080, pos: 'center', alt: 'The lounge, with soft seating, glass-walled rooms and a window over the city.' },
-  { src: '/media/clinic-chair.webp', w: 810, h: 1080, pos: 'center', alt: 'A green armchair and a sheepskin rug in a quiet corner of the clinic.' },
-  { src: '/media/clinic-treatment.webp', w: 810, h: 1080, pos: 'center', alt: 'A treatment room with two reclining armchairs and a window view.' },
-];
+  { src: '/media/clinic-entrance.webp', w: 608, h: 1080, pos: 'center 45%' },
+  { src: '/media/clinic-lounge.webp', w: 810, h: 1080, pos: 'center' },
+  { src: '/media/clinic-chair.webp', w: 810, h: 1080, pos: 'center' },
+  { src: '/media/clinic-treatment.webp', w: 810, h: 1080, pos: 'center' },
+].map((p, i) => ({ ...p, alt: t.alts[i] }));
 
 const { ground = 'white' } = Astro.props;
 ---
@@ -18,11 +42,11 @@ const { ground = 'white' } = Astro.props;
   <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="label" data-reveal>The clinic</p>
-        <h2 class="display mt-4 text-[2rem] leading-[1.15] sm:text-[2.4rem]" data-reveal>A calm place to talk things through.</h2>
+        <p class="label" data-reveal>{t.label}</p>
+        <h2 class="display mt-4 text-[2rem] leading-[1.15] sm:text-[2.4rem]" data-reveal>{t.heading}</h2>
       </div>
       <p class="max-w-[36ch] text-[0.95rem] leading-relaxed" style="color: var(--graphite);" data-reveal>
-        Pavilion Damansara Heights, Kuala Lumpur.
+        {t.where}
       </p>
     </div>
 

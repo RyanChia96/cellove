@@ -2,12 +2,37 @@
 /** Asymmetric bento, exactly four cells for four pillars.
  *  Each cell carries a different surface so the grid is not white on white. */
 import { Icon } from 'astro-icon/components';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const copy = {
+  en: {
+    eyebrow: 'The Cellove method',
+    heading: 'Four things we weigh before anything is recommended.',
+    items: [
+      ['Cell Technology', 'Exploring scientifically supported cellular approaches relevant to the individual. The technology is a tool, never the strategy by itself.'],
+      ['Absorption Science', 'Considering how an intervention is delivered and made available to the body.'],
+      ['Data & Science', 'Using available scientific and clinical evidence to inform what we recommend.'],
+      ['Doctor-led Care', 'Every journey begins with professional medical assessment and guidance, and continues under it.'],
+    ],
+  },
+  zh: {
+    eyebrow: 'Cellove 方法',
+    heading: '在提出任何建议之前，我们会权衡四件事。',
+    items: [
+      ['细胞技术', '探索与个人情况相关、并有科学支持的细胞方案。技术只是工具，本身从来不是策略。'],
+      ['吸收科学', '考虑一项干预措施如何被送入体内，以及身体能利用多少。'],
+      ['数据与科学', '以现有的科学与临床证据，作为我们建议的依据。'],
+      ['医生主导', '每一段旅程都从专业的医学评估与指导开始，并在其指导下持续进行。'],
+    ],
+  },
+}[lang];
 
 const pillars = [
   {
     icon: 'ph:atom',
-    title: 'Cell Technology',
-    body: 'Exploring scientifically supported cellular approaches relevant to the individual. The technology is a tool, never the strategy by itself.',
+    title: copy.items[0][0],
+    body: copy.items[0][1],
     span: 'lg:col-span-7',
     surface: 'background: var(--beige-deep);',
     tone: 'var(--ink)',
@@ -16,8 +41,8 @@ const pillars = [
   },
   {
     icon: 'ph:drop-half',
-    title: 'Absorption Science',
-    body: 'Considering how an intervention is delivered and made available to the body.',
+    title: copy.items[1][0],
+    body: copy.items[1][1],
     span: 'lg:col-span-5',
     surface: 'background: var(--dark);',
     tone: 'var(--on-dark)',
@@ -26,8 +51,8 @@ const pillars = [
   },
   {
     icon: 'ph:chart-line',
-    title: 'Data & Science',
-    body: 'Using available scientific and clinical evidence to inform what we recommend.',
+    title: copy.items[2][0],
+    body: copy.items[2][1],
     span: 'lg:col-span-5',
     surface: 'background: var(--beige);',
     tone: 'var(--ink)',
@@ -36,8 +61,8 @@ const pillars = [
   },
   {
     icon: 'ph:stethoscope',
-    title: 'Doctor-led Care',
-    body: 'Every journey begins with professional medical assessment and guidance, and continues under it.',
+    title: copy.items[3][0],
+    body: copy.items[3][1],
     span: 'lg:col-span-7',
     surface: 'background: var(--white); border: 1px solid var(--hairline);',
     tone: 'var(--ink)',
@@ -49,10 +74,10 @@ const pillars = [
 <section id="science" style="background: color-mix(in srgb, var(--beige) 42%, var(--white));">
   <div class="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-32">
     <p class="text-[0.72rem] uppercase tracking-[0.26em]" style="color: var(--annot);" data-reveal>
-      The Cellove method
+      {copy.eyebrow}
     </p>
     <h2 class="display mt-5 max-w-[24ch] text-[2.1rem] sm:text-[2.7rem] lg:text-[3rem]" data-reveal>
-      Four things we weigh before anything is recommended.
+      {copy.heading}
     </h2>
 
     <div class="mt-14 grid gap-4 lg:grid-cols-12">

@@ -1,0 +1,153 @@
+---
+/**
+ * Opt-in analytics consent, and the only thing that ever loads Google
+ * Analytics.
+ *
+ * The Cookie Policy promises opt-in consent before any non-essential cookie,
+ * with refusing as easy as accepting and nothing pre-ticked. So: gtag.js is
+ * not requested at all until the visitor clicks Accept (no "cookieless ping"
+ * consent mode, which would still send data to Google without consent), the
+ * two buttons are equal weight, and the choice can be changed later from the
+ * footer's "Cookie settings" link.
+ *
+ * The choice itself is kept in localStorage. That is strictly necessary to
+ * honour it and is disclosed on the Cookie Policy.
+ *
+ * Renders nothing unless GA4_ID is set in lib/site.ts.
+ */
+import { GA4_ID } from '../lib/site';
+import { getLang } from '../i18n';
+
+const t = {
+  en: {
+    title: 'Help us improve this site?',
+    body: 'With your permission we use Google Analytics to see which pages are read, using cookies. It never sees what you write to us. Nothing loads unless you accept.',
+    policy: 'Cookie Policy', decline: 'Decline', accept: 'Accept',
+  },
+  zh: {
+    title: '帮助我们改进网站？',
+    body: '在您同意后，我们会使用 Google Analytics（借助 Cookie）了解哪些页面被阅读。它不会看到您写给我们的任何内容。除非您同意，否则不会加载。',
+    policy: 'Cookie 政策（英文）', decline: '拒绝', accept: '同意',
+  },
+}[getLang(Astro.url)];
+---
+{GA4_ID && (
+  <>
+    <div
+      id="consent"
+      class="consent fixed z-[60] hidden rounded-2xl p-5 sm:p-6"
+      role="dialog"
+      aria-labelledby="consent-title"
+      aria-describedby="consent-body"
+    >
+      <p id="consent-title" class="text-[0.95rem] font-medium" style="color: var(--ink);">{t.title}</p>
+      <p id="consent-body" class="mt-2 text-[0.85rem] leading-relaxed" style="color: var(--graphite);">
+        {t.body}
+        <a href="/cookies" class="underline underline-offset-2">{t.policy}</a>
+      </p>
+      <div class="mt-4 flex gap-3">
+        <button type="button" data-consent="denied" class="consent-btn flex-1 rounded-full px-5 py-2.5 text-[0.85rem] font-medium">{t.decline}</button>
+        <button type="button" data-consent="granted" class="consent-btn flex-1 rounded-full px-5 py-2.5 text-[0.85rem] font-medium">{t.accept}</button>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ GA4_ID }}>
+      (function () {
+        var KEY = 'cellove-analytics-consent';
+        var box = document.getElementById('consent');
+        var loaded = false;
+
+        function read() {
+          try { return localStorage.getItem(KEY); } catch (e) { return null; }
+        }
+        function write(v) {
+          try { localStorage.setItem(KEY, v); } catch (e) {}
+        }
+
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+          gtag('js', new Date());
+          // The Cookie Policy says advertising features are off; enforce it
+          // here rather than relying on a setting in the GA dashboard.
+          gtag('config', GA4_ID, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+          });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+          document.head.appendChild(s);
+        }
+
+        function show() { box.classList.remove('hidden'); }
+        function hide() { box.classList.add('hidden'); }
+
+        box.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-consent]');
+          if (!b) return;
+          var v = b.getAttribute('data-consent');
+          write(v);
+          hide();
+          if (v === 'granted') {
+            load();
+          } else {
+            // Withdrawn after accepting: stop collection, remove the _ga
+            // cookies already set, and reload so the page is free of gtag.
+            if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+            var host = location.hostname.replace(/^www\./, '');
+            document.cookie.split(';').forEach(function (c) {
+              var name = c.split('=')[0].trim();
+              if (name.indexOf('_ga') !== 0) return;
+              ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+                document.cookie = name + '=; Max-Age=0; path=/' + d;
+              });
+            });
+            if (loaded) location.reload();
+          }
+        });
+
+        // Footer "Cookie settings" reopens the choice.
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('a[href="#cookie-settings"]')) { e.preventDefault(); show(); }
+        });
+
+        // WhatsApp is the main conversion. Only reported once consented.
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest('a[href^="https://wa.me/"]');
+          if (a && loaded) gtag('event', 'whatsapp_click', { link_url: a.href.split('?')[0] });
+        });
+
+        var choice = read();
+        if (choice === 'granted') load();
+        else if (choice !== 'denied') show();
+      })();
+    </script>
+  </>
+)}
+
+<style>
+  .consent {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: 24rem;
+    background: var(--white);
+    box-shadow: 0 12px 40px rgb(38 49 58 / 0.18);
+  }
+  /* Clear the WhatsApp float on narrow screens so neither covers the other. */
+  @media (max-width: 639px) {
+    .consent { bottom: 6rem; }
+  }
+  /* Identical buttons: declining must not be harder or less visible. */
+  .consent-btn { border: 1px solid var(--ink); color: var(--ink); }
+  .consent-btn:hover { background: var(--ink); color: var(--white); }
+</style>

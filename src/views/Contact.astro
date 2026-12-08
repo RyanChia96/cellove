@@ -1,0 +1,73 @@
+---
+/** Contact, shared by /contact and /zh/contact. */
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import ClinicGallery from '../components/ClinicGallery.astro';
+import { BUSINESS } from '../lib/legal';
+import { whatsappHref } from '../lib/site';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    title: 'Contact Us | Wellness Centre in KL & PJ | Cellove Wellness',
+    description: 'Visit our wellness centre at Pavilion Damansara Heights, minutes from Petaling Jaya. WhatsApp us or send an enquiry to start your Cellove journey.',
+    eyebrow: 'Contact',
+    heading: 'Your journey to better health begins here.',
+    body: 'Every health journey is personal. At Cellove Wellness, we bring together medical expertise, scientific understanding and a cellular perspective to help you explore the possibilities for your health.',
+    labels: ['WhatsApp', 'Email', 'Clinic', 'Hours'],
+    hours: 'Opening hours to be confirmed',
+    alt: 'The lounge at the clinic, with soft seating, glass-walled rooms and a window over the city.',
+  },
+  zh: {
+    title: '联系我们 | 吉隆坡与八打灵再也健康中心 | Cellove Wellness',
+    description: '欢迎莅临我们位于 Pavilion Damansara Heights 的健康中心，距八打灵再也仅数分钟车程。通过 WhatsApp 或在线咨询，开启您的 Cellove 之旅。',
+    eyebrow: '联系我们',
+    heading: '迈向更好健康的旅程，从这里开始。',
+    body: '每一段健康旅程都是个人的。在 Cellove Wellness，我们结合医学专业、科学理解与细胞层面的视角，帮助您探索健康的更多可能。',
+    labels: ['WhatsApp', '电子邮件', '诊所地址', '营业时间'],
+    hours: '营业时间待确认',
+    alt: '诊所休息区：柔软的座椅、玻璃隔间，窗外是城市景色。',
+  },
+}[lang];
+
+// The address stays in its postal form (English), as it appears on maps and
+// on the building. Hours are still to be confirmed.
+const details = [
+  [t.labels[0], BUSINESS.whatsapp, whatsappHref(lang)],
+  [t.labels[1], BUSINESS.email, `mailto:${BUSINESS.email}`],
+  [t.labels[2], BUSINESS.clinicAddress],
+  [t.labels[3], t.hours],
+] as [string, string, string?][];
+---
+<Page title={t.title} description={t.description} formGround="beige">
+  <PageHead eyebrow={t.eyebrow} heading={t.heading} body={t.body} />
+
+  <section class="ground-white">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:pb-24">
+      <div class="lg:col-span-6">
+        <dl class="grid gap-0" data-reveal>
+          {details.map(([k, v, href], i) => (
+            <div class="py-6" style={i === 0 ? '' : 'border-top: 1px solid var(--hairline);'}>
+              <dt class="label">{k}</dt>
+              <dd class="mt-2 text-[1rem]" style="color: var(--ink);">
+                {href ? <a href={href} class="underline-offset-4 hover:underline">{v}</a> : v}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="lg:col-span-6" data-reveal>
+        <img
+          src="/media/clinic-lounge.webp"
+          alt={t.alt}
+          loading="lazy" decoding="async" width="810" height="1080"
+          class="mx-auto w-full max-w-[34rem] rounded-xl object-cover lg:ml-auto lg:mr-0"
+          style="aspect-ratio: 3 / 4; background: var(--beige);"
+        />
+      </div>
+    </div>
+  </section>
+
+  <ClinicGallery />
+</Page>

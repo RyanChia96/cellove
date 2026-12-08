@@ -8,12 +8,27 @@
  * an efficacy claim requiring evidence and Medical Advertisements Board
  * sign-off. The diagram is safe precisely because it quantifies nothing.
  */
-const stages = [
-  { n: '01', k: 'Intervention', t: 'What is selected', c: 'var(--cat-1)' },
-  { n: '02', k: 'Route', t: 'How it is given', c: 'var(--cat-2)' },
-  { n: '03', k: 'Formulation', t: 'How it is prepared', c: 'var(--cat-3)' },
-  { n: '04', k: 'Availability', t: 'What the body can use', c: 'var(--cat-4)' },
-];
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const L = {
+  en: {
+    stages: [['Intervention', 'What is selected'], ['Route', 'How it is given'], ['Formulation', 'How it is prepared'], ['Availability', 'What the body can use']],
+    title: 'Figure 1. The delivery pathway Cellove considers',
+    desc: 'Four stages in order: one, the intervention that is selected. Two, the route by which it is given. Three, how it is formulated. Four, what the body is finally able to use. The diagram shows the order of questions only and carries no measurements.',
+    left: 'ORDER OF ENQUIRY', right: 'NO QUANTITIES IMPLIED',
+    caption: 'FIG. 01 · The delivery pathway. Order of enquiry only.',
+  },
+  zh: {
+    stages: [['干预措施', '选择了什么'], ['途径', '如何给予'], ['制剂', '如何制备'], ['可用性', '身体能利用什么']],
+    title: '图 1：Cellove 考虑的递送路径',
+    desc: '按顺序的四个阶段：一、所选择的干预措施；二、给予的途径；三、制剂方式；四、身体最终能够利用的部分。此图只表示提问的先后顺序，不含任何数据。',
+    left: '提问顺序', right: '不代表任何数量',
+    caption: '图 01 · 递送路径。仅表示提问顺序。',
+  },
+}[lang];
+const colours = ['var(--cat-1)', 'var(--cat-2)', 'var(--cat-3)', 'var(--cat-4)'];
+const stages = L.stages.map(([k, t], i) => ({ n: `0${i + 1}`, k, t, c: colours[i] }));
 const x0 = 92;
 const gap = 232;
 ---
@@ -25,11 +40,9 @@ const gap = 232;
     class="w-full"
     style="max-width: 100%; height: auto;"
   >
-    <title id="figAbsTitle">Figure 1. The delivery pathway Cellove considers</title>
+    <title id="figAbsTitle">{L.title}</title>
     <desc id="figAbsDesc">
-      Four stages in order: one, the intervention that is selected. Two, the route by
-      which it is given. Three, how it is formulated. Four, what the body is finally able
-      to use. The diagram shows the order of questions only and carries no measurements.
+      {L.desc}
     </desc>
 
     <defs>
@@ -88,14 +101,14 @@ const gap = 232;
     })}
 
     <text x="60" y="336" class="fig-label" font-size="10" fill="var(--pencil)">
-      ORDER OF ENQUIRY
+      {L.left}
     </text>
     <text x="980" y="336" text-anchor="end" class="fig-label" font-size="10" fill="var(--pencil)">
-      NO QUANTITIES IMPLIED
+      {L.right}
     </text>
   </svg>
 
   <figcaption>
-    FIG. 01 &middot; The delivery pathway. Order of enquiry only.
+    {L.caption}
   </figcaption>
 </figure>

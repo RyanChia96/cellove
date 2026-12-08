@@ -16,59 +16,52 @@
  * Side gutter is the site's own px-5/sm:px-8 rather than the Figma frame's
  * 64px, so this section aligns with every other section on the page.
  */
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const copy = {
+  en: {
+    eyebrow: 'Health & wellness',
+    heading: 'What people come to us about.',
+    body: 'Whether any approach suits you is decided in consultation with a doctor, never from a list on a website.',
+    tiles: [
+      ['Preventive health', 'People who feel well and want to keep it that way.', 'A person stretching by a tall window in soft daylight.'],
+      ['Healthy ageing', 'Staying capable for longer, rather than chasing youth.', 'An older person reaching upward in a bright, plain room.'],
+      ['Skin and hair health', 'Usually alongside one of the areas above, rarely on its own.', 'A person in profile against a warm plaster wall.'],
+      ['Regenerative and cellular health', 'Where cellular approaches are considered, and where they are not.', 'A cluster of translucent spheres in raking light.'],
+      ['Other relevant areas', 'Joints and movement, heart, kidneys, immunity, and how the body handles energy. Bring the question and we will tell you whether it is one for us.', 'A person seated on a floor, hands resting on one knee.'],
+    ],
+  },
+  zh: {
+    eyebrow: '健康与养生',
+    heading: '大家通常为了什么来找我们。',
+    body: '任何方案是否适合您，都由医生在咨询中决定，而不是凭网站上的一份清单。',
+    tiles: [
+      ['预防保健', '身体感觉良好，并希望一直保持下去的人。', '一个人在柔和日光下，于高窗旁伸展身体。'],
+      ['健康老龄化', '追求更长久的活力与能力，而不是追逐青春。', '一位长者在明亮简洁的房间里向上伸展。'],
+      ['皮肤与头发健康', '通常与上述某个范畴一并考虑，很少单独处理。', '一个人在温暖的灰泥墙前的侧影。'],
+      ['再生与细胞健康', '哪些情况会考虑细胞方案，哪些情况不会。', '斜射光线下的一簇半透明球体。'],
+      ['其他相关范畴', '关节与活动能力、心脏、肾脏、免疫力，以及身体如何运用能量。把您的问题带来，我们会告诉您这是否属于我们的范畴。', '一个人坐在地上，双手搭在一侧膝盖上。'],
+    ],
+  },
+}[lang];
+
+const tile = (i: number, img: string, span: string, tall = false) =>
+  ({ k: copy.tiles[i][0], d: copy.tiles[i][1], alt: copy.tiles[i][2], img, span, tall });
 const rows = [
-  [
-    {
-      k: 'Preventive health',
-      d: 'People who feel well and want to keep it that way.',
-      img: 'bento-preventive',
-      alt: 'A person stretching by a tall window in soft daylight.',
-      span: 'lg:col-span-8',
-      tall: true,
-    },
-    {
-      k: 'Healthy ageing',
-      d: 'Staying capable for longer, rather than chasing youth.',
-      img: 'bento-ageing',
-      alt: 'An older person reaching upward in a bright, plain room.',
-      span: 'lg:col-span-4',
-      tall: true,
-    },
-  ],
-  [
-    {
-      k: 'Skin and hair health',
-      d: 'Usually alongside one of the areas above, rarely on its own.',
-      img: 'bento-skin',
-      alt: 'A person in profile against a warm plaster wall.',
-      span: 'lg:col-span-4',
-    },
-    {
-      k: 'Regenerative and cellular health',
-      d: 'Where cellular approaches are considered, and where they are not.',
-      img: 'bento-regen',
-      alt: 'A cluster of translucent spheres in raking light.',
-      span: 'lg:col-span-4',
-    },
-    {
-      k: 'Other relevant areas',
-      d: 'Joints and movement, heart, kidneys, immunity, and how the body handles energy. Bring the question and we will tell you whether it is one for us.',
-      img: 'bento-other',
-      alt: 'A person seated on a floor, hands resting on one knee.',
-      span: 'lg:col-span-4',
-    },
-  ],
+  [tile(0, 'bento-preventive', 'lg:col-span-8', true), tile(1, 'bento-ageing', 'lg:col-span-4', true)],
+  [tile(2, 'bento-skin', 'lg:col-span-4'), tile(3, 'bento-regen', 'lg:col-span-4'), tile(4, 'bento-other', 'lg:col-span-4')],
 ];
+
 ---
 <section id="health" class="ground-white edge-top">
   <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24">
-    <p class="label" style="color: var(--label-gold);" data-reveal>Health &amp; wellness</p>
+    <p class="label" style="color: var(--label-gold);" data-reveal>{copy.eyebrow}</p>
     <h2 class="display mt-4 max-w-[20ch] text-[2.1rem] sm:text-[2.6rem] lg:text-[2.9rem]" data-reveal>
-      What people come to us about.
+      {copy.heading}
     </h2>
     <p class="mt-6 max-w-[42ch] text-[1rem] leading-relaxed" data-reveal>
-      Whether any approach suits you is decided in consultation with a doctor, never
-      from a list on a website.
+      {copy.body}
     </p>
 
     {rows.map((row, r) => (

@@ -15,18 +15,21 @@
  * would otherwise cross the viewport edge and widen the document.
  */
 import IconWhatsApp from './IconWhatsApp.astro';
-import { WHATSAPP_HREF } from '../lib/site';
+import { whatsappHref } from '../lib/site';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
 ---
 <div class="fab-dock fixed z-50 grid place-items-center">
   <span class="fab-pulse" aria-hidden="true"></span>
   <span class="fab-pulse fab-pulse--lag" aria-hidden="true"></span>
   <a
-    href={WHATSAPP_HREF}
+    href={whatsappHref(lang)}
     target="_blank"
     rel="noopener noreferrer"
     class="relative grid h-14 w-14 place-items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
     style="background: var(--wa); color: var(--white); box-shadow: 0 8px 24px rgb(18 92 63 / 0.34);"
-    aria-label="Message Cellove Wellness on WhatsApp"
+    aria-label={lang === 'zh' ? '通过 WhatsApp 联系 Cellove Wellness' : 'Message Cellove Wellness on WhatsApp'}
   >
     <IconWhatsApp class="h-7 w-7" />
   </a>

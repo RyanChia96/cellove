@@ -1,0 +1,84 @@
+---
+/** About, shared by /about and /zh/about. */
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import ClinicGallery from '../components/ClinicGallery.astro';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+// PLACEHOLDER facts. None of these are invented values; each is marked
+// unconfirmed so the page cannot ship looking finished when it is not.
+const t = {
+  en: {
+    title: 'About Cellove | Doctor-led Wellness Centre in Kuala Lumpur',
+    description: 'Why Cellove, a doctor-led cellular wellness centre in Damansara Heights, KL, was set up to answer health questions with evidence.',
+    eyebrow: 'About',
+    heading: 'Where the name comes from.',
+    paras: [
+      'Cellove starts from a simple idea: caring for yourself begins with understanding the parts of you that do the work. Cells first, then everything built on them.',
+      'The centre was set up to give people a place where health questions get answered with evidence rather than with whatever is trending that month.',
+    ],
+    facts: [
+      ['Established', 'Year to be confirmed'],
+      ['Location', 'Kuala Lumpur, Malaysia'],
+      ['Practitioners', 'Count to be confirmed'],
+      ['Registration', 'MOH reference to be confirmed'],
+    ],
+    note: 'Placeholder facts. Replace before anything goes live.',
+    alt: 'The illuminated Cellove Wellness logo on the curved reception wall at the clinic, with the line Self Love Begins With Cell Love.',
+  },
+  zh: {
+    title: '关于 Cellove | 吉隆坡医生主导健康中心',
+    description: 'Cellove 是位于吉隆坡白沙罗高原（Damansara Heights）、由医生主导的细胞健康中心，成立的初衷是以证据回答健康问题。',
+    eyebrow: '关于我们',
+    heading: '名字的由来。',
+    paras: [
+      'Cellove 源于一个简单的想法：照顾自己，从了解身体里真正在工作的部分开始。先是细胞，然后是建立在细胞之上的一切。',
+      '我们成立这个中心，是为了给大家一个地方，让健康问题得到以证据为本的回答，而不是当月流行什么就说什么。',
+    ],
+    facts: [
+      ['成立年份', '年份待确认'],
+      ['地点', '马来西亚吉隆坡'],
+      ['医护人员', '人数待确认'],
+      ['注册', '卫生部注册编号待确认'],
+    ],
+    note: '以上为占位资料，上线前须替换。',
+    alt: '诊所弧形接待墙上亮着的 Cellove Wellness 标志，下方写着 Self Love Begins With Cell Love。',
+  },
+}[lang];
+---
+<Page title={t.title} description={t.description} formGround="beige">
+  <PageHead eyebrow={t.eyebrow} heading={t.heading} />
+
+  <section class="ground-white">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-5 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:pb-24">
+      <div class="lg:col-span-6">
+        <div class="max-w-[46ch] space-y-5 text-[1.04rem] leading-relaxed" data-reveal>
+          {t.paras.map((p) => <p>{p}</p>)}
+        </div>
+
+        <dl class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2" data-reveal>
+          {t.facts.map(([k, v]) => (
+            <div>
+              <dt class="label">{k}</dt>
+              <dd class="mt-2 text-[0.98rem]" style="color: var(--ink);">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="annot mt-10 max-w-[26ch]" data-reveal>{t.note}</p>
+      </div>
+
+      <div class="lg:col-span-6" data-reveal>
+        <img
+          src="/media/about-reception.webp"
+          alt={t.alt}
+          loading="lazy" decoding="async" width="810" height="1080"
+          class="mx-auto w-full max-w-[34rem] rounded-xl object-cover lg:ml-auto lg:mr-0"
+          style="aspect-ratio: 3 / 4; background: var(--beige);"
+        />
+      </div>
+    </div>
+  </section>
+
+  <ClinicGallery />
+</Page>

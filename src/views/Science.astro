@@ -1,0 +1,37 @@
+---
+/** Our Science, shared by /science and /zh/science. */
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Absorption from '../components/Absorption.astro';
+import Pillars from '../components/Pillars.astro';
+import WhyCellove from '../components/WhyCellove.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getLang, href } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    title: 'Regenerative Medicine & Cell Technology | Cellove Wellness',
+    description: 'How Cellove approaches regenerative medicine in Malaysia: cell technology, absorption science and the order of enquiry behind every recommendation.',
+    eyebrow: 'Our Science',
+    heading: 'How we decide what to recommend.',
+    body: 'Four things are weighed before anything is suggested, in a fixed order. This page walks through each of them.',
+    cta: { heading: 'Which of these applies to you?', body: 'Bring the question. We will tell you whether it is one for us.', label: 'Contact Us' },
+  },
+  zh: {
+    title: '再生医学与细胞技术 | Cellove Wellness',
+    description: 'Cellove 在马来西亚如何看待再生医学：细胞技术、吸收科学，以及每一项建议背后的提问顺序。',
+    eyebrow: '我们的科学',
+    heading: '我们如何决定建议什么。',
+    body: '在提出任何建议之前，我们会按固定顺序权衡四件事。本页将逐一说明。',
+    cta: { heading: '哪一项与您有关？', body: '把您的问题带来，我们会告诉您这是否属于我们的范畴。', label: '联系我们' },
+  },
+}[lang];
+---
+<Page title={t.title} description={t.description}>
+  <PageHead eyebrow={t.eyebrow} heading={t.heading} body={t.body} />
+  <Pillars />
+  <Absorption />
+  <WhyCellove />
+  <CtaBand heading={t.cta.heading} body={t.cta.body} label={t.cta.label} href={href(lang, '/contact')} />
+</Page>

@@ -10,33 +10,43 @@
  * photograph takes ink type and no scrim. Keep that pairing if the images are
  * swapped, and re-check contrast when they are.
  */
-const cards = [
-  {
-    img: 'science-cellular', icon: 'atom', tone: 'dark',
-    k: 'Cellular Understanding',
-    d: 'Explore the science of health at its most fundamental level.',
-    alt: 'A translucent glass DNA helix against folds of green silk.',
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const copy = {
+  en: {
+    eyebrow: 'Our Science',
+    heading: 'Better Health Begins With Understanding',
+    cards: [
+      ['Cellular Understanding', 'Explore the science of health at its most fundamental level.', 'A translucent glass DNA helix against folds of green silk.'],
+      ['Regenerative and cellular health', 'Understand how delivery methods can influence the availability of different substances in the body.', 'A single droplet of clear serum on a forearm.'],
+      ['Evidence over hype', 'Make informed choices guided by research, transparency and medical expertise.', 'A glass petri dish with a culture on a white laboratory bench.'],
+    ],
   },
-  {
-    img: 'science-regenerative', icon: 'drop-half', tone: 'light',
-    k: 'Regenerative and cellular health',
-    d: 'Understand how delivery methods can influence the availability of different substances in the body.',
-    alt: 'A single droplet of clear serum on a forearm.',
+  zh: {
+    eyebrow: '我们的科学',
+    heading: '更好的健康，始于理解',
+    cards: [
+      ['认识细胞', '从最根本的层面，探索健康背后的科学。', '绿色丝绸褶皱前的一条半透明玻璃 DNA 双螺旋。'],
+      ['再生与细胞健康', '了解不同的给药方式，如何影响各种物质在体内的可用程度。', '前臂上的一滴透明精华液。'],
+      ['证据胜于炒作', '以研究、透明度与医学专业为依据，做出知情的选择。', '白色实验台上一个装有培养物的玻璃培养皿。'],
+    ],
   },
-  {
-    img: 'science-evidence', icon: 'chart-line', tone: 'dark',
-    k: 'Evidence over hype',
-    d: 'Make informed choices guided by research, transparency and medical expertise.',
-    alt: 'A glass petri dish with a culture on a white laboratory bench.',
-  },
+}[lang];
+
+const look = [
+  { img: 'science-cellular', icon: 'atom', tone: 'dark' },
+  { img: 'science-regenerative', icon: 'drop-half', tone: 'light' },
+  { img: 'science-evidence', icon: 'chart-line', tone: 'dark' },
 ] as const;
+const cards = look.map((l, i) => ({ ...l, k: copy.cards[i][0], d: copy.cards[i][1], alt: copy.cards[i][2] }));
 ---
 <section id="philosophy" class="edge-top" style="background: color-mix(in srgb, var(--beige) 45%, var(--white));">
   <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-28">
     <div class="text-center">
-      <p class="label inline-block rounded-full px-5 py-2.5" style="background: var(--beige-deep);" data-reveal>Our Science</p>
+      <p class="label inline-block rounded-full px-5 py-2.5" style="background: var(--beige-deep);" data-reveal>{copy.eyebrow}</p>
       <h2 class="display mx-auto mt-5 max-w-[18ch] text-[2.1rem] leading-[1.14] sm:text-[2.6rem] lg:text-[3.1rem]" data-reveal>
-        Better Health Begins With Understanding
+        {copy.heading}
       </h2>
     </div>
 

@@ -8,18 +8,33 @@
  * pages that exist, so it cannot advertise routes that 404.
  */
 import { getCards } from '../lib/journal';
+import { getLang, href } from '../i18n';
 
 const { current = 1, total = 1 } = Astro.props;
-const { cards, count } = await getCards();
+const lang = getLang(Astro.url);
+const { cards, count } = await getCards(Infinity, lang);
+const t = {
+  en: {
+    heading: 'The Cellove Journal.',
+    body: 'Plain explanations of how cellular health works, written to be understood rather than to impress.',
+    pages: 'Journal pages', next: 'Next', more: 'More writing is in preparation.',
+    count: (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`,
+  },
+  zh: {
+    heading: 'Cellove 健康专栏',
+    body: '用浅白的语言解释细胞健康如何运作。写来是为了让人看懂，而不是为了显得高深。',
+    pages: '专栏分页', next: '下一页', more: '更多文章正在准备中。',
+    count: (n: number) => `共 ${n} 篇文章`,
+  },
+}[lang];
 
 const pages = Array.from({ length: total }, (_, i) => i + 1);
 ---
 <section id="journal" class="ground-white">
   <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24">
-    <h1 class="display max-w-[16ch] text-[2.4rem] sm:text-[2.9rem]" data-reveal>The Cellove Journal.</h1>
+    <h1 class="display max-w-[16ch] text-[2.4rem] sm:text-[2.9rem]" data-reveal>{t.heading}</h1>
     <p class="mt-6 max-w-[48ch] text-[1.02rem] leading-relaxed" data-reveal>
-      Plain explanations of how cellular health works, written to be understood
-      rather than to impress.
+      {t.body}
     </p>
 
     <div class="mt-14 grid gap-8 md:grid-cols-3">
@@ -39,13 +54,13 @@ const pages = Array.from({ length: total }, (_, i) => i + 1);
       ))}
     </div>
 
-    <nav class="mt-6 flex flex-wrap items-center justify-between gap-5" aria-label="Journal pages">
+    <nav class="mt-6 flex flex-wrap items-center justify-between gap-5" aria-label={t.pages}>
       {total > 1 ? (
         <ul class="flex items-center gap-2">
           {pages.map((p) => (
             <li>
               <a
-                href={p === 1 ? '/journal' : `/journal/${p}`}
+                href={href(lang, p === 1 ? '/journal' : `/journal/${p}`)}
                 aria-current={p === current ? 'page' : undefined}
                 class="grid h-10 w-10 place-items-center rounded-full text-[0.9rem] font-medium"
                 style={p === current
@@ -56,14 +71,14 @@ const pages = Array.from({ length: total }, (_, i) => i + 1);
           ))}
           {current < total && (
             <li class="ml-2">
-              <a href={`/journal/${current + 1}`} class="text-[0.9rem] font-medium" style="color: var(--ink);">Next</a>
+              <a href={href(lang, `/journal/${current + 1}`)} class="text-[0.9rem] font-medium" style="color: var(--ink);">{t.next}</a>
             </li>
           )}
         </ul>
       ) : (
-        <p class="measure">More writing is in preparation.</p>
+        <p class="measure">{t.more}</p>
       )}
-      <p class="measure">{count} {count === 1 ? 'article' : 'articles'}</p>
+      <p class="measure">{t.count(count)}</p>
     </nav>
   </div>
 </section>

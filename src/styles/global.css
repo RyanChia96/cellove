@@ -512,3 +512,39 @@ figure.fig figcaption {
   .evidence-ladder::before { transform: scaleY(1); }
   .evidence-ladder .rung { opacity: 1; transform: none; animation: none; }
 }
+
+/* ── Simplified Chinese (/zh/) ──────────────────────────────────────────
+   Aileron and Geist carry no CJK glyphs, so the browser would otherwise pick
+   whatever fallback it likes. Name the platform Chinese faces explicitly,
+   after the Latin faces so English words and numerals keep the brand type. */
+/* Aileron and Geist do carry full-width punctuation (，。“”), but drawn at
+   Latin width, so a Chinese comma comes out a quarter of a character wide.
+   This alias claims only the CJK punctuation ranges and goes first in the
+   Chinese stacks, so punctuation comes from the system Chinese face while
+   Latin letters still fall through to the brand fonts. */
+@font-face {
+  font-family: "Cellove CJK Punct";
+  src: local("PingFang SC"), local("PingFangSC-Regular"), local("Microsoft YaHei"), local("MicrosoftYaHei"),
+       local("Noto Sans SC"), local("NotoSansSC-Regular"), local("Noto Sans CJK SC"), local("Hiragino Sans GB");
+  unicode-range: U+2018-201D, U+2026, U+3000-303F, U+FF01-FF60;
+}
+:root:lang(zh) {
+  --font-display: "Cellove CJK Punct", "Aileron", "Geist Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-sans: "Cellove CJK Punct", "Geist Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  /* Caveat has no hanzi; 楷体 (KaiTi) is the natural hand-written register. */
+  --font-hand: "Caveat Variable", "Caveat", "Kaiti SC", "STKaiti", "KaiTi", cursive;
+  --font-label: "Cellove CJK Punct", "Aileron", "Geist Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+}
+/* Wide tracking is a Latin capitals device; on hanzi it just looks gappy. */
+:lang(zh) .label { letter-spacing: 0.08em; }
+:lang(zh) .display { letter-spacing: 0.01em; }
+/* Heading widths are set in ch, which is half a hanzi wide, so a 20ch English
+   measure squeezes Chinese to ten characters and breaks words mid-way
+   (网 / 络). Let Chinese headings use the column and balance the lines. */
+:lang(zh) :is(h1, h2).display { max-width: none; text-wrap: balance; }
+/* Chinese may break between any two characters, which splits words such as
+   网络. In headings, break only at punctuation or at a zero-width space
+   (U+200B) placed in the copy between phrases; overflow-wrap is the safety
+   net if a phrase is ever longer than the line. */
+:lang(zh) :is(h1, h2).display { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(zh) .article-prose { line-height: 1.9; }

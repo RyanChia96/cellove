@@ -1,21 +1,45 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n';
 
 export type Post = CollectionEntry<'journal'>;
 
-/** Published posts, newest first. */
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('journal', (p) => !p.data.draft);
+/**
+ * English posts sit in src/content/journal, Chinese translations in
+ * src/content/journal/zh under the SAME filename, so the two share a slug and
+ * the language switcher can move between them.
+ */
+export function postLang(post: Post): Lang {
+  return post.id.startsWith('zh/') ? 'zh' : 'en';
+}
+
+/** URL slug without the language folder. */
+export function postSlug(post: Post): string {
+  return post.id.replace(/^zh\//, '');
+}
+
+/** Published posts in one language, newest first. */
+export async function getPosts(lang: Lang = 'en'): Promise<Post[]> {
+  const posts = await getCollection('journal', (p) => !p.data.draft && postLang(p) === lang);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-/** Read time from the actual word count at 200 words a minute, never typed in by hand. */
+/**
+ * Read time from the actual text, never typed in by hand: 200 words a minute
+ * for English, and for Chinese about 400 characters a minute, counting hanzi
+ * (Chinese has no spaces, so a word count would call every post "1 min").
+ */
 export function readTime(post: Post): string {
-  const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const body = post.body ?? '';
+  if (postLang(post) === 'zh') {
+    const chars = (body.match(/[㐀-鿿]/g) ?? []).length;
+    return `阅读约 ${Math.max(1, Math.round(chars / 400))} 分钟`;
+  }
+  const words = body.trim().split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
-export function formatDate(d: Date): string {
-  return d.toLocaleDateString('en-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+export function formatDate(d: Date, lang: Lang = 'en'): string {
+  return d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-MY', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 /** Cards for the index and the homepage teaser: real posts first, then the
@@ -25,14 +49,15 @@ export type Card = { k: string; d: string; meta: string; img: string; href: stri
 
 const PLACEHOLDERS: Card[] = [];
 
-export async function getCards(limit = Infinity): Promise<{ cards: Card[]; count: number }> {
-  const posts = await getPosts();
+export async function getCards(limit = Infinity, lang: Lang = 'en'): Promise<{ cards: Card[]; count: number }> {
+  const posts = await getPosts(lang);
+  const prefix = lang === 'zh' ? '/zh' : '';
   const real: Card[] = posts.map((p) => ({
-    k: p.data.title.replace(/\.$/, ''),
+    k: p.data.title.replace(/[.。]$/, ''),
     d: p.data.description,
     meta: readTime(p),
     img: p.data.image,
-    href: `/journal/${p.id}`,
+    href: `${prefix}/journal/${postSlug(p)}`,
     alt: p.data.imageAlt,
   }));
   return { cards: [...real, ...PLACEHOLDERS].slice(0, limit), count: posts.length };

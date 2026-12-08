@@ -4,7 +4,8 @@
  * scroll a pause. Heading, body and button label are set per page.
  */
 import { Icon } from 'astro-icon/components';
-const { eyebrow = 'Next', heading, body, label, href } = Astro.props;
+import { getLang } from '../i18n';
+const { eyebrow = getLang(Astro.url) === 'zh' ? '下一步' : 'Next', heading, body, label, href } = Astro.props;
 ---
 <section class="ground-beige edge-top">
   <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:py-20">

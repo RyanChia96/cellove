@@ -1,0 +1,26 @@
+---
+/** Journal index, shared by /journal and /zh/journal. */
+import Page from '../layouts/Page.astro';
+import ImageBand from '../components/ImageBand.astro';
+import JournalIndex from '../components/JournalIndex.astro';
+import { getLang } from '../i18n';
+
+const t = {
+  en: {
+    title: 'The Cellove Journal | Cellular Health & Regenerative Science',
+    description: 'Plain explanations of cellular health and regenerative science: how to weigh a health claim, what absorption means, and how to tell evidence from hype.',
+    alt: 'A warm plaster surface in raking daylight.',
+  },
+  zh: {
+    title: 'Cellove 健康专栏 | 细胞健康与再生科学',
+    description: '用浅白的语言解释细胞健康与再生科学：如何判断健康说法、吸收是什么意思，以及如何分辨证据与炒作。',
+    alt: '斜射日光下温暖的灰泥墙面。',
+  },
+}[getLang(Astro.url)];
+---
+<Page title={t.title} description={t.description}>
+  <ImageBand src="/media/journal-band.jpg" alt={t.alt} />
+  {/* One page of posts for now. Pagination renders no links to pages that are
+      not there, so crawlers are never fed 404s. */}
+  <JournalIndex current={1} total={1} />
+</Page>

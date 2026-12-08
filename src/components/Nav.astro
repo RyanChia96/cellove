@@ -10,21 +10,36 @@
  * of the homepage, so it stays an anchor.
  */
 import { Icon } from 'astro-icon/components';
+import { getLang, href, twinPath } from '../i18n';
 
-const links = [
-  { href: '/#why-us', label: 'Why Cellove' },
-  { href: '/science', label: 'Our Science' },
-  { href: '/health', label: 'Health & Wellness' },
-  { href: '/about', label: 'About Us' },
-  { href: '/journal', label: 'Journal' },
-];
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    links: [['/#why-us', 'Why Cellove'], ['/science', 'Our Science'], ['/health', 'Health & Wellness'], ['/about', 'About Us'], ['/journal', 'Journal']],
+    contact: 'Contact Us', home: 'Cellove Wellness, home', open: 'Open menu', close: 'Close menu',
+  },
+  zh: {
+    links: [['/#why-us', '为何选择 Cellove'], ['/science', '我们的科学'], ['/health', '健康与养生'], ['/about', '关于我们'], ['/journal', '健康专栏']],
+    contact: '联系我们', home: 'Cellove Wellness 首页', open: '打开菜单', close: '关闭菜单',
+  },
+}[lang];
+const links = t.links.map(([to, label]) => ({ href: href(lang, to), label }));
+
+// The switcher shows the language you would go TO, written in that language.
+const other = lang === 'en' ? 'zh' : 'en';
+const sw = {
+  href: twinPath(Astro.url, other),
+  label: other === 'zh' ? '中文' : 'EN',
+  hreflang: other === 'zh' ? 'zh-Hans' : 'en',
+  aria: other === 'zh' ? '切换到中文' : 'Switch to English',
+};
 ---
 <header class="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-5 lg:top-[43px] lg:px-[67px]">
   <nav
     class="nav-pill pointer-events-auto relative mx-auto flex h-14 max-w-[1306px] items-center justify-between gap-6 rounded-full pr-2 pl-5 lg:h-[63px] lg:pr-3 lg:pl-6"
     aria-label="Primary"
   >
-    <a href="/" class="flex shrink-0 items-center" aria-label="Cellove Wellness, home">
+    <a href={href(lang, '/')} class="flex shrink-0 items-center" aria-label={t.home}>
       <img src="/media/logo-white.svg" alt="Cellove Wellness" width="149" height="36" class="h-8 w-auto lg:h-9" />
     </a>
 
@@ -42,10 +57,18 @@ const links = [
 
     <div class="flex shrink-0 items-center gap-2">
       <a
-        href="/contact"
+        href={sw.href}
+        hreflang={sw.hreflang}
+        lang={sw.hreflang}
+        aria-label={sw.aria}
+        class="whitespace-nowrap rounded-full px-3 py-2 text-[0.85rem] transition-opacity duration-200 hover:opacity-70"
+        style="color: #fff; border: 1px solid rgba(255,255,255,0.3);"
+      >{sw.label}</a>
+      <a
+        href={href(lang, '/contact')}
         class="hidden whitespace-nowrap rounded-full px-[22px] py-2.5 text-[0.875rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] md:inline-block"
         style="background: #fff; color: var(--ink);"
-      >Contact Us</a>
+      >{t.contact}</a>
       <button
         type="button"
         id="navToggle"
@@ -53,7 +76,9 @@ const links = [
         style="border: 1px solid rgba(255,255,255,0.3); color: #fff;"
         aria-expanded="false"
         aria-controls="navPanel"
-        aria-label="Open menu"
+        aria-label={t.open}
+        data-open={t.open}
+        data-close={t.close}
       >
         <Icon aria-hidden="true" name="ph:list" class="h-5 w-5" />
       </button>
@@ -68,7 +93,7 @@ const links = [
         </li>
       ))}
       <li class="pt-4 pb-2">
-        <a href="/contact" class="block rounded-full px-5 py-3 text-center text-[0.9rem] font-medium" style="background: #fff; color: var(--ink);">Contact Us</a>
+        <a href={href(lang, '/contact')} class="block rounded-full px-5 py-3 text-center text-[0.9rem] font-medium" style="background: #fff; color: var(--ink);">{t.contact}</a>
       </li>
     </ul>
   </div>
@@ -80,7 +105,7 @@ const links = [
   btn?.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!open));
-    btn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    btn.setAttribute('aria-label', (open ? btn.dataset.open : btn.dataset.close) ?? '');
     if (panel) panel.hidden = open;
   });
   panel?.querySelectorAll('a').forEach((a) =>

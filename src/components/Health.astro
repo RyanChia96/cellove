@@ -5,20 +5,39 @@
  * suitability is decided in consultation. No condition is paired with an
  * implied outcome anywhere in this section.
  */
-const groups = [
-  { title: 'Preventive Health', areas: ['General health optimisation', 'Long-term wellbeing', 'Healthy ageing'] },
-  { title: 'Structural & Metabolic', areas: ['Joint and musculoskeletal', 'Cardiovascular', 'Metabolic', 'Kidney'] },
-  { title: 'Neurological & Immune', areas: ['Neurological', 'Immune-related'] },
-  { title: 'Skin & Hair', areas: ['Skin health and rejuvenation', 'Hair health'] },
-];
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    heading: 'Areas of health we are asked about most.',
+    body: 'Whether any approach is appropriate for you is determined through doctor-led consultation and individual assessment, never from a list.',
+    groups: [
+      { title: 'Preventive Health', areas: ['General health optimisation', 'Long-term wellbeing', 'Healthy ageing'] },
+      { title: 'Structural & Metabolic', areas: ['Joint and musculoskeletal', 'Cardiovascular', 'Metabolic', 'Kidney'] },
+      { title: 'Neurological & Immune', areas: ['Neurological', 'Immune-related'] },
+      { title: 'Skin & Hair', areas: ['Skin health and rejuvenation', 'Hair health'] },
+    ],
+  },
+  zh: {
+    heading: '我们最常被问到的健康范畴。',
+    body: '任何方案是否适合您，都须经过医生主导的咨询与个人评估来决定，而不是凭一份清单。',
+    groups: [
+      { title: '预防保健', areas: ['整体健康优化', '长期健康', '健康老龄化'] },
+      { title: '结构与代谢', areas: ['关节与肌肉骨骼', '心血管', '代谢', '肾脏'] },
+      { title: '神经与免疫', areas: ['神经系统', '免疫相关'] },
+      { title: '皮肤与头发', areas: ['皮肤健康与焕活', '头发健康'] },
+    ],
+  },
+}[lang];
+const groups = t.groups;
 ---
 <section id="health" class="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-32">
   <h2 class="display max-w-[22ch] text-[2.1rem] sm:text-[2.6rem] lg:text-[2.9rem]" data-reveal>
-    Areas of health we are asked about most.
+    {t.heading}
   </h2>
   <p class="mt-6 max-w-[52ch] text-[1.02rem] leading-relaxed" data-reveal>
-    Whether any approach is appropriate for you is determined through doctor-led
-    consultation and individual assessment, never from a list.
+    {t.body}
   </p>
 
   <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">

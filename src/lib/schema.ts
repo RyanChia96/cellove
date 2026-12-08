@@ -56,6 +56,8 @@ export function articleSchema(a: {
   description: string;
   date: Date;
   image: string;
+  /** BCP 47 tag; defaults to English. */
+  lang?: string;
 }) {
   return {
     '@type': 'BlogPosting',
@@ -65,7 +67,7 @@ export function articleSchema(a: {
     description: a.description,
     datePublished: a.date.toISOString(),
     image: new URL(a.image, SITE).href,
-    inLanguage: 'en-MY',
+    inLanguage: a.lang ?? 'en-MY',
     author: { '@id': BUSINESS_ID },
     publisher: { '@id': BUSINESS_ID },
     isPartOf: { '@id': WEBSITE_ID },

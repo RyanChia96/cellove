@@ -22,7 +22,40 @@
  *
  * No backend is wired yet: the form posts nowhere and is marked as such.
  */
+import { getLang } from '../i18n';
+
 const { ground = 'white' } = Astro.props;
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    label: 'Contact',
+    heading: 'Your health deserves a deeper conversation.',
+    body: 'Tell us what matters to you. Whether your focus is prevention, healthy ageing, recovery or overall wellbeing, we are here to help you explore your options through a scientific and personalised approach.',
+    motto: 'Science first. Your wellbeing always.',
+    reply: 'Our team will review your enquiry and respond within one working day.',
+    name: 'Name', phone: 'WhatsApp or phone', optional: '(optional)', email: 'Email',
+    message: 'What would you like to understand?',
+    help: 'A sentence is enough. Please do not include diagnoses, medications or test results.',
+    consentA: 'I agree that Cellove Wellness may use the details above to reply to this enquiry, and I have read the',
+    privacy: 'Privacy Policy', consentB: '.',
+    send: 'Send',
+    promise: 'We use your details to answer this enquiry and nothing else. We never sell or share them, and you can ask us to delete them at any time.',
+  },
+  zh: {
+    label: '联系',
+    heading: '您的健康，值得一场更深入的对话。',
+    body: '告诉我们您最关心的是什么。无论您关注的是预防、健康老龄化、康复还是整体健康，我们都会以科学且个人化的方式，帮助您了解可行的选择。',
+    motto: '科学为先，健康为本。',
+    reply: '我们的团队会审阅您的咨询，并在一个工作日内回复。',
+    name: '姓名', phone: 'WhatsApp 或电话', optional: '（选填）', email: '电子邮件',
+    message: '您想了解什么？',
+    help: '一句话即可。请勿填写诊断结果、药物或检验报告。',
+    consentA: '我同意 Cellove Wellness 使用以上资料回复本次咨询，并已阅读',
+    privacy: '隐私政策（英文）', consentB: '。',
+    send: '发送',
+    promise: '您的资料仅用于回复本次咨询，绝不出售或与他人分享。您可随时要求我们删除。',
+  },
+}[lang];
 
 const field =
   'bg-transparent pb-2 text-[0.98rem] [border-bottom:1px_solid_color-mix(in_srgb,var(--ink)_25%,transparent)] [color:var(--ink)]';
@@ -34,36 +67,34 @@ const field =
 >
   <div class="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-24">
     <div>
-      <p class="label" data-reveal>Contact</p>
+      <p class="label" data-reveal>{t.label}</p>
       <h2 class="display mt-5 text-[2.1rem] sm:text-[2.5rem]" data-reveal>
-        Your health deserves a deeper conversation.
+        {t.heading}
       </h2>
       <p class="mt-6 max-w-[44ch] text-[1.02rem] leading-relaxed" data-reveal>
-        Tell us what matters to you. Whether your focus is prevention, healthy ageing,
-        recovery or overall wellbeing, we are here to help you explore your options
-        through a scientific and personalised approach.
+        {t.body}
       </p>
       <p class="mt-7 text-[0.95rem]" style="color: var(--annot);" data-reveal>
-        Science first. Your wellbeing always.
+        {t.motto}
       </p>
       <p class="mt-7 max-w-[40ch] text-[0.82rem] leading-relaxed" style="color: var(--pencil);" data-reveal>
-        Our team will review your enquiry and respond within one working day.
+        {t.reply}
       </p>
     </div>
 
     <form class="grid gap-7 sm:grid-cols-2" data-reveal>
       <div class="grid gap-2">
-        <label class="label" for="cf-name">Name</label>
+        <label class="label" for="cf-name">{t.name}</label>
         <input id="cf-name" name="name" type="text" autocomplete="name" required class={field} />
       </div>
       <div class="grid gap-2">
         <label class="label" for="cf-phone">
-          WhatsApp or phone <span style="text-transform: none; letter-spacing: 0;">(optional)</span>
+          {t.phone} <span style="text-transform: none; letter-spacing: 0;">{t.optional}</span>
         </label>
         <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class={field} />
       </div>
       <div class="grid gap-2 sm:col-span-2">
-        <label class="label" for="cf-email">Email</label>
+        <label class="label" for="cf-email">{t.email}</label>
         <input
           id="cf-email" name="email" type="email" inputmode="email" autocomplete="email"
           spellcheck="false" required class={field}
@@ -71,14 +102,14 @@ const field =
       </div>
       <div class="grid gap-2 sm:col-span-2">
         <label class="label" for="cf-message">
-          What would you like to understand? <span style="text-transform: none; letter-spacing: 0;">(optional)</span>
+          {t.message} <span style="text-transform: none; letter-spacing: 0;">{t.optional}</span>
         </label>
         <textarea
           id="cf-message" name="message" rows="3" aria-describedby="cf-message-help"
           class={`resize-y ${field}`}
         ></textarea>
         <p id="cf-message-help" class="text-[0.78rem] leading-relaxed" style="color: var(--pencil);">
-          A sentence is enough. Please do not include diagnoses, medications or test results.
+          {t.help}
         </p>
       </div>
 
@@ -90,9 +121,8 @@ const field =
             style="accent-color: var(--ink);"
           />
           <span class="text-[0.85rem] leading-relaxed" style="color: var(--graphite);">
-            I agree that Cellove Wellness may use the details above to reply to this
-            enquiry, and I have read the
-            <a href="/privacy" class="underline underline-offset-2" style="color: var(--ink);">Privacy Policy</a>.
+            {t.consentA}
+            <a href="/privacy" class="underline underline-offset-2" style="color: var(--ink);">{t.privacy}</a>{t.consentB}
           </span>
         </label>
       </div>
@@ -102,10 +132,9 @@ const field =
           type="submit"
           class="shrink-0 rounded-full px-8 py-3.5 text-[0.9rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98]"
           style="background: var(--ink); color: var(--white);"
-        >Send</button>
+        >{t.send}</button>
         <p class="max-w-[42ch] text-[0.8rem] leading-relaxed" style="color: var(--pencil);">
-          We use your details to answer this enquiry and nothing else. We never sell or
-          share them, and you can ask us to delete them at any time.
+          {t.promise}
         </p>
       </div>
       {/* TODO: no submit handler yet. Wire to a form endpoint or mail service

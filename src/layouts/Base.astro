@@ -5,8 +5,10 @@ import '@fontsource/geist-sans/500.css';
 import '@fontsource-variable/caveat';
 import '../styles/global.css';
 
-import { SITE } from '../lib/site';
+import { SITE, GSC_VERIFICATION } from '../lib/site';
+import Consent from '../components/Consent.astro';
 import { businessSchema, websiteSchema, graph } from '../lib/schema';
+import { getLang, hasTwin, twinPath, HTML_LANG, OG_LOCALE } from '../i18n';
 
 interface Props {
   title: string;
@@ -21,10 +23,22 @@ const { title, description, schema = [] } = Astro.props;
 // That is the opposite of what the Journal pagination was built for.
 const path = Astro.url.pathname.replace(/\/+$/, '');
 const canonical = SITE + (path || '/');
-const jsonLd = JSON.stringify(graph(businessSchema, websiteSchema, ...schema)).replace(/</g, '\\u003c');
+const lang = getLang(Astro.url);
+// Each page names itself and its twin in the other language, so search
+// engines serve the Chinese page to Chinese searches and don't treat the two
+// as duplicates. English-only pages (the legal pages) declare no alternates.
+const alternates = hasTwin(Astro.url)
+  ? [
+      { hreflang: HTML_LANG.en, href: SITE + twinPath(Astro.url, 'en') },
+      { hreflang: HTML_LANG.zh, href: SITE + twinPath(Astro.url, 'zh') },
+      { hreflang: 'x-default', href: SITE + twinPath(Astro.url, 'en') },
+    ]
+  : [];
+const site = { ...websiteSchema, inLanguage: HTML_LANG[lang] };
+const jsonLd = JSON.stringify(graph(businessSchema, site, ...schema)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en-MY">
+<html lang={HTML_LANG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,13 +53,15 @@ const jsonLd = JSON.stringify(graph(businessSchema, websiteSchema, ...schema)).r
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="en_MY" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={jsonLd} />
+    {GSC_VERIFICATION && <meta name="google-site-verification" content={GSC_VERIFICATION} />}
 
     <script is:inline>
       // Gate motion at the document level so no-JS and reduced-motion visitors
@@ -60,8 +76,9 @@ const jsonLd = JSON.stringify(graph(businessSchema, websiteSchema, ...schema)).r
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:px-5 focus:py-3 focus:text-sm"
       style="background: var(--ink); color: var(--white);"
-    >Skip to content</a>
+    >{lang === 'zh' ? '跳至正文' : 'Skip to content'}</a>
     <slot />
+    <Consent />
 
     <script>
       // Scroll reveal. Lives in the layout, not a page, so every route gets it.

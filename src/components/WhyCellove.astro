@@ -1,20 +1,39 @@
 ---
 /** Numbered vertical sequence. Four questions, in the order Cellove asks them.
  *  Not a card grid, not a zigzag: the order is the point. */
-const steps = [
-  { q: 'What are you trying to achieve?', a: 'Your goals, your concerns, and the health background behind them.' },
-  { q: 'What does the evidence tell us?', a: 'What current scientific and clinical data actually supports, and where it stops.' },
-  { q: 'What approach may be appropriate?', a: 'Which cellular technology, if any, fits the objective and the clinical context.' },
-  { q: 'How should it be delivered?', a: 'How the body is likely to receive it, and what that means for the approach.' },
-];
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = {
+  en: {
+    heading: 'We Don’t Start With a Product. We Start With You.',
+    body: 'Patients should not walk in and select a treatment from a menu. The starting point is a question, and each answer narrows the next one.',
+    steps: [
+      { q: 'What are you trying to achieve?', a: 'Your goals, your concerns, and the health background behind them.' },
+      { q: 'What does the evidence tell us?', a: 'What current scientific and clinical data actually supports, and where it stops.' },
+      { q: 'What approach may be appropriate?', a: 'Which cellular technology, if any, fits the objective and the clinical context.' },
+      { q: 'How should it be delivered?', a: 'How the body is likely to receive it, and what that means for the approach.' },
+    ],
+  },
+  zh: {
+    heading: '我们不从产品出发，我们从您出发。',
+    body: '病人不应该走进来，像点菜一样从菜单上挑选疗程。起点是一个问题，而每一个答案都会让下一个问题更聚焦。',
+    steps: [
+      { q: '您希望达到什么目标？', a: '您的目标、您的顾虑，以及背后的健康背景。' },
+      { q: '证据告诉我们什么？', a: '现有的科学与临床数据实际支持什么，以及它的局限在哪里。' },
+      { q: '什么方案可能合适？', a: '哪一种细胞技术（如果有的话）符合目标与临床情况。' },
+      { q: '应该如何递送？', a: '身体可能如何接收它，以及这对方案意味着什么。' },
+    ],
+  },
+}[lang];
+const steps = t.steps;
 ---
 <section id="why" class="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-36">
   <h2 class="display max-w-[26ch] text-[2.1rem] sm:text-[2.7rem] lg:text-[3.1rem]" data-reveal>
-    We Don&rsquo;t Start With a Product. We Start With You.
+    {t.heading}
   </h2>
   <p class="mt-7 max-w-[34rem] text-[1.02rem] leading-relaxed" data-reveal>
-    Patients should not walk in and select a treatment from a menu. The starting
-    point is a question, and each answer narrows the next one.
+    {t.body}
   </p>
 
   <ol class="mt-16 max-w-[64rem]">
