@@ -13,6 +13,8 @@ Regenerative medicine asks a simple question: can we understand these repair pro
 
 It is one of the most promising fields in modern science. It is also one of the most oversold.
 
+**In short:** regenerative medicine is the branch of medicine that aims to repair, replace or regenerate damaged cells, tissues or organs so they can work normally again. It includes cell therapy, products made from cells such as exosomes, and tissue engineering. A few uses are established in hospitals; most are still being tested in clinical trials.
+
 ## What Is Regenerative Medicine?
 
 A widely cited 2008 definition describes regenerative medicine as replacing or regenerating human cells, tissues or organs to restore or establish normal function.
@@ -86,6 +88,24 @@ If you are exploring a regenerative treatment, the same principles apply whateve
 4. **Ask about risks and follow-up**, not only about possible benefits.
 
 A doctor-led provider should welcome these questions. For a broader framework, see [Five Questions to Ask Before Believing Any Health Claim](/journal/five-questions-before-believing-a-health-claim).
+
+## Frequently Asked Questions
+
+### What are examples of regenerative medicine?
+
+Established examples include blood-forming stem cell transplants and certain engineered skin grafts used in hospitals. Areas still largely in research include mesenchymal stromal cell therapies, exosome-based products and engineered tissue for more complex organs.
+
+### Is regenerative medicine the same as stem cell therapy?
+
+No. Stem cell therapy is one part of regenerative medicine. The field also includes products made from cells, tissue engineering, and approaches that aim to support the body's own repair processes without using cells at all.
+
+### Is regenerative medicine safe?
+
+It depends on the specific approach, the product and the setting. Established procedures carried out under proper oversight have well-understood risks. Unproven interventions offered outside clinical trials carry far more uncertainty, and serious adverse events have been reported. We look at this in more detail in [Stem Cell Therapy in Malaysia: What It Is and What to Ask](/journal/stem-cell-therapy-in-malaysia).
+
+### Is regenerative medicine available in Malaysia?
+
+Yes. Some approaches are offered by hospitals and clinics in Malaysia, under oversight from the Ministry of Health and the National Pharmaceutical Regulatory Agency. Being available is not the same as being proven, so it is always worth asking what evidence supports a particular use.
 
 ## Our Perspective
 

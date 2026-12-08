@@ -2,7 +2,7 @@
 /** Asymmetric bento, exactly four cells for four pillars.
  *  Each cell carries a different surface so the grid is not white on white. */
 import { Icon } from 'astro-icon/components';
-import { getLang } from '../i18n';
+import { getLang, href } from '../i18n';
 
 const lang = getLang(Astro.url);
 const copy = {
@@ -15,6 +15,9 @@ const copy = {
       ['Data & Science', 'Using available scientific and clinical evidence to inform what we recommend.'],
       ['Doctor-led Care', 'Every journey begins with professional medical assessment and guidance, and continues under it.'],
     ],
+    // The Journal explainer this pillar draws on. Also an internal link that
+    // tells search engines which page answers "what is regenerative medicine".
+    more: 'What is regenerative medicine?',
   },
   zh: {
     eyebrow: 'Cellove 方法',
@@ -25,6 +28,7 @@ const copy = {
       ['数据与科学', '以现有的科学与临床证据，作为我们建议的依据。'],
       ['医生主导', '每一段旅程都从专业的医学评估与指导开始，并在其指导下持续进行。'],
     ],
+    more: '什么是再生医学？',
   },
 }[lang];
 
@@ -38,6 +42,7 @@ const pillars = [
     tone: 'var(--ink)',
     sub: 'var(--graphite)',
     invert: false,
+    link: { label: copy.more, href: href(lang, '/journal/what-is-regenerative-medicine') },
   },
   {
     icon: 'ph:drop-half',
@@ -86,6 +91,12 @@ const pillars = [
           <Icon aria-hidden="true" name={p.icon} class="h-7 w-7" style={`color: ${p.invert ? 'var(--annot-on-dark)' : 'var(--annot)'};`} />
           <h3 class="display mt-6 text-[1.5rem] sm:text-[1.7rem]" style={`color: ${p.tone};`}>{p.title}</h3>
           <p class="mt-3 max-w-[38ch] text-[0.97rem] leading-relaxed" style={`color: ${p.sub};`}>{p.body}</p>
+          {p.link && (
+            <a href={p.link.href} class="mt-6 inline-flex items-center gap-2 text-[0.92rem] font-medium underline underline-offset-4" style={`color: ${p.tone};`}>
+              {p.link.label}
+              <Icon aria-hidden="true" name="ph:arrow-right" class="h-4 w-4" />
+            </a>
+          )}
         </article>
       ))}
     </div>
