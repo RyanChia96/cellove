@@ -4,6 +4,7 @@ standfirst: 健康，始于表面之下。
 description: 细胞健康是什么意思、哪些日常习惯有助于维持它，以及如何看穿健康营销中那些听起来很科学的说法。
 date: 2026-10-29
 image: /media/post-cellular-level.webp
+topic: cellular
 imageAlt: 柔和晨光中，叠放在米色亚麻布上的磨砂玻璃圆片。
 ---
 

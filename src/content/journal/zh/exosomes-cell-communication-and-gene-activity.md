@@ -4,6 +4,7 @@ standfirst: 细胞沟通与 DNA 甲基化，如何为再生科学打开新的可
 description: 外泌体是什么、研究人员如何研究它们在细胞沟通与 DNA 甲基化中的作用，以及临床证据能说明什么、不能说明什么。
 date: 2026-10-29T14:00:00+08:00
 image: /media/post-exosomes.webp
+topic: regenerative
 imageAlt: 温暖光线中，细小的半透明球体漂浮在两个柔和的圆形之间。
 ---
 

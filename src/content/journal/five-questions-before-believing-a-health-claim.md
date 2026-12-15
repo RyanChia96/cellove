@@ -4,6 +4,7 @@ standfirst: How do you know what to believe?
 description: Five questions to ask before accepting a health claim, from what evidence supports it to whether other researchers have confirmed the findings.
 date: 2026-10-29T12:00:00+08:00
 image: /media/post-five-questions.webp
+topic: evidence
 imageAlt: A brass magnifying glass on an open blank notebook in warm sunlight.
 ---
 

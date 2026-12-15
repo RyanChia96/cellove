@@ -15,6 +15,7 @@ const socials = [
   { name: 'TikTok', icon: 'simple-icons:tiktok', href: '#' },
   { name: 'LinkedIn', icon: 'simple-icons:linkedin', href: '#' },
 ];
+const liveSocials = socials.filter((s) => s.href !== '#');
 const lang = getLang(Astro.url);
 const t = {
   en: {
@@ -66,39 +67,30 @@ const cols = t.cols.map((c, i) => ({
           {t.tagline}
         </p>
 
-        <p class="label mt-9">{t.follow}</p>
-        <ul class="mt-4 flex items-center gap-3">
-          {socials.map((s) => (
-            <li>
-              {s.href === '#' ? (
-                /* No account URL yet. Rendered as a non-interactive placeholder
-                   rather than a link to "#": a dead link is a keyboard trap in
-                   miniature, four tab stops on every page that go nowhere, and
-                   it reads to a screen reader as a real destination. */
-                <span
-                  aria-hidden="true"
-                  class="grid h-10 w-10 place-items-center rounded-full opacity-40"
-                  style="border: 1px solid var(--on-dark-hairline); color: var(--on-dark);"
-                >
-                  <Icon name={s.icon} class="h-[18px] w-[18px]" />
-                </span>
-              ) : (
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.name}
-                  class="grid h-10 w-10 place-items-center rounded-full transition-colors duration-200"
-                  style="border: 1px solid var(--on-dark-hairline); color: var(--on-dark);"
-                >
-                  <Icon aria-hidden="true" name={s.icon} class="h-[18px] w-[18px]" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-        {/* Supply the real profile URLs in `socials` above and each icon becomes
-            a live link automatically. Until then they render inert. */}
+        {/* Only profiles with a real URL are shown. Until at least one exists the
+            whole "Follow" block stays out: four greyed-out icons read as a
+            site that is not finished. Put the URLs in `socials` above. */}
+        {liveSocials.length > 0 && (
+          <>
+            <p class="label mt-9">{t.follow}</p>
+            <ul class="mt-4 flex items-center gap-3">
+              {liveSocials.map((s) => (
+                <li>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    class="grid h-10 w-10 place-items-center rounded-full transition-colors duration-200"
+                    style="border: 1px solid var(--on-dark-hairline); color: var(--on-dark);"
+                  >
+                    <Icon aria-hidden="true" name={s.icon} class="h-[18px] w-[18px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
       {cols.map((c) => (

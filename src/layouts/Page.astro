@@ -21,7 +21,7 @@ interface Props {
 const { title, description, formGround = 'white', overlayNav = false, schema } = Astro.props;
 ---
 <Base title={title} description={description} schema={schema}>
-  <Nav />
+  <Nav overlay={overlayNav} />
   <main id="main" class={overlayNav ? '' : 'pt-[68px] lg:pt-[106px]'}>
     <slot />
     <ContactForm ground={formGround} />

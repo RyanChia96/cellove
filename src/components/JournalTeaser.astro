@@ -1,16 +1,16 @@
 ---
 /**
- * Section 4, the blog teaser. Same card treatment as the Journal page so the
- * two read as one thing.
- *
- * Cards come from lib/journal: real posts first, placeholders after.
+ * Section 4, the blog teaser. Uses the same PostCard as the Journal page so
+ * the two read as one thing.
  */
 import { Icon } from 'astro-icon/components';
 import { getCards } from '../lib/journal';
+import PostCard from './PostCard.astro';
 import { getLang, href } from '../i18n';
 
 const lang = getLang(Astro.url);
-const { cards } = await getCards(3, lang);
+const { cards } = await getCards(4, lang);
+const [lead, ...rest] = cards;
 const t = {
   en: { heading: 'The Cellove Journal.', body: 'Plain explanations of how cellular health works, written to be understood rather than to impress.', all: 'All writing' },
   zh: { heading: 'Cellove 健康专栏', body: '用浅白的语言解释细胞健康如何运作。写来是为了让人看懂，而不是为了显得高深。', all: '全部文章' },
@@ -32,21 +32,15 @@ const t = {
       </a>
     </div>
 
-    <div class="mt-12 grid gap-8 md:grid-cols-3">
-      {cards.map((p) => (
-        <a href={p.href} class="group block" data-reveal>
-          <img
-            src={p.img}
-            alt={p.alt}
-            loading="lazy" decoding="async" width="816" height="448"
-            class="w-full object-cover"
-            style="aspect-ratio: 16 / 9; background: var(--sheet);"
-          />
-          <p class="label mt-5">{p.meta}</p>
-          <h3 class="display mt-2 text-[1.35rem] transition-colors duration-200 group-hover:text-[var(--annot)]">{p.k}</h3>
-          <p class="mt-2 text-[0.93rem] leading-relaxed">{p.d}</p>
-        </a>
-      ))}
+    {/* Lead story beside a short stacked list: the newest post gets room to
+        breathe, the next three stay one glance away. */}
+    <div class="mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+      {lead && <PostCard card={lead} variant="feature" />}
+      {rest.length > 0 && (
+        <div class="self-center">
+          {rest.map((c) => <PostCard card={c} variant="compact" />)}
+        </div>
+      )}
     </div>
   </div>
 </section>

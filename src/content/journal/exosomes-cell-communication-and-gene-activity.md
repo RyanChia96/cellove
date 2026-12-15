@@ -4,6 +4,7 @@ standfirst: How cellular communication and DNA methylation are opening new possi
 description: What exosomes are, how researchers are studying their role in cellular communication and DNA methylation, and what the clinical evidence does and does not show.
 date: 2026-10-29T14:00:00+08:00
 image: /media/post-exosomes.webp
+topic: regenerative
 imageAlt: Tiny translucent spheres drifting between two soft rounded forms in warm light.
 ---
 

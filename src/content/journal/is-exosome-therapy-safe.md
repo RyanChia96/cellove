@@ -4,6 +4,7 @@ standfirst: What the research says about safety, why the product and route matte
 description: What the research says about exosome therapy safety, how IV, injected and topical use differ, and what to ask a provider in Malaysia before you begin.
 date: 2026-10-29T17:00:00+08:00
 image: /media/post-exosomes.webp
+topic: regenerative
 imageAlt: Tiny translucent spheres drifting between two soft rounded forms in warm light.
 ---
 

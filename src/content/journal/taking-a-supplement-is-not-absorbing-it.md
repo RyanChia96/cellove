@@ -4,6 +4,7 @@ standfirst: What happens after you take a supplement?
 description: What bioavailability means, how formulation and route of administration affect it, and why better absorption does not automatically mean better results.
 date: 2026-10-29T13:00:00+08:00
 image: /media/post-absorption-droplet.webp
+topic: absorption
 imageAlt: An amber droplet dissolving into clear water in a glass on travertine.
 ---
 

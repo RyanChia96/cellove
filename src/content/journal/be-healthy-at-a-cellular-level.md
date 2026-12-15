@@ -4,6 +4,7 @@ standfirst: Health begins beneath the surface.
 description: What cellular health means, which everyday habits support it, and how to look past scientific-sounding claims in wellness marketing.
 date: 2026-10-29
 image: /media/post-cellular-level.webp
+topic: cellular
 imageAlt: Frosted glass discs stacked on cream linen in soft morning light.
 ---
 

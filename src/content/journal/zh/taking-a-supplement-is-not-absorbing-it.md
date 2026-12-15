@@ -4,6 +4,7 @@ standfirst: 吃下补充品之后，会发生什么？
 description: 生物利用度是什么意思、制剂与给药途径如何影响它，以及为什么吸收更好不一定代表效果更好。
 date: 2026-10-29T13:00:00+08:00
 image: /media/post-absorption-droplet.webp
+topic: absorption
 imageAlt: 石灰华台面上，一滴琥珀色液体在一杯清水中慢慢化开。
 ---
 

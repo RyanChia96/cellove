@@ -4,6 +4,7 @@ standfirst: A plain guide to the science, the regulation and the questions worth
 description: What stem cell therapy is, how it is regulated in Malaysia, what the evidence shows, and the questions to ask before choosing a clinic.
 date: 2026-10-29T15:00:00+08:00
 image: /media/science-regenerative.webp
+topic: regenerative
 imageAlt: A single drop of clear serum resting on the inside of a wrist in soft peach light.
 ---
 

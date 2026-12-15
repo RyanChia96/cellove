@@ -10,7 +10,7 @@
  * photograph takes ink type and no scrim. Keep that pairing if the images are
  * swapped, and re-check contrast when they are.
  */
-import { getLang } from '../i18n';
+import { getLang, href } from '../i18n';
 
 const lang = getLang(Astro.url);
 const copy = {
@@ -34,12 +34,15 @@ const copy = {
   },
 }[lang];
 
+// Each card opens the Journal article that explains its idea, so the
+// section is a way in rather than a dead end.
 const look = [
-  { img: 'science-cellular', icon: 'atom', tone: 'dark' },
-  { img: 'science-regenerative', icon: 'drop-half', tone: 'light' },
-  { img: 'science-evidence', icon: 'chart-line', tone: 'dark' },
+  { img: 'science-cellular', icon: 'atom', tone: 'dark', to: '/journal/be-healthy-at-a-cellular-level' },
+  { img: 'science-regenerative', icon: 'drop-half', tone: 'light', to: '/journal/taking-a-supplement-is-not-absorbing-it' },
+  { img: 'science-evidence', icon: 'chart-line', tone: 'dark', to: '/journal/five-questions-before-believing-a-health-claim' },
 ] as const;
-const cards = look.map((l, i) => ({ ...l, k: copy.cards[i][0], d: copy.cards[i][1], alt: copy.cards[i][2] }));
+const read = lang === 'zh' ? '阅读文章' : 'Read the article';
+const cards = look.map((l, i) => ({ ...l, href: href(lang, l.to), k: copy.cards[i][0], d: copy.cards[i][1], alt: copy.cards[i][2] }));
 ---
 <section id="philosophy" class="edge-top" style="background: color-mix(in srgb, var(--beige) 45%, var(--white));">
   <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-28">
@@ -52,11 +55,11 @@ const cards = look.map((l, i) => ({ ...l, k: copy.cards[i][0], d: copy.cards[i][
 
     <div class="mx-auto mt-12 grid gap-5 md:grid-cols-3 lg:mt-14">
       {cards.map((c) => (
-        <article class="relative flex aspect-[419/547] flex-col justify-end overflow-hidden" data-reveal>
+        <a href={c.href} class="science-card group relative flex aspect-[419/547] flex-col justify-end overflow-hidden" data-reveal>
           <img
             src={`/media/${c.img}.webp`} alt={c.alt}
             width="419" height="547" loading="lazy" decoding="async"
-            class="absolute inset-0 h-full w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
           {c.tone === 'dark' && (
             <div
@@ -76,8 +79,9 @@ const cards = look.map((l, i) => ({ ...l, k: copy.cards[i][0], d: copy.cards[i][
             />
             <h3 class="mt-4 text-[1.3rem] leading-snug" style="font-weight: 400;">{c.k}</h3>
             <p class="mt-2 text-[0.82rem] leading-relaxed" style="opacity: 0.92;">{c.d}</p>
+            <span class="mt-4 inline-block border-b border-current pb-0.5 text-[0.82rem] font-medium">{read} &rarr;</span>
           </div>
-        </article>
+        </a>
       ))}
     </div>
   </div>

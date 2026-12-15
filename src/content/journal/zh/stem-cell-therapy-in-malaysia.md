@@ -4,6 +4,7 @@ standfirst: 一份浅白的指南，介绍相关科学、监管，以及选择�
 description: 干细胞疗法是什么、在马来西亚如何受到监管、证据显示了什么，以及选择诊所之前应该问的问题。
 date: 2026-10-29T15:00:00+08:00
 image: /media/science-regenerative.webp
+topic: regenerative
 imageAlt: 柔和的蜜桃色光线中，一滴透明精华液停留在手腕内侧。
 ---
 

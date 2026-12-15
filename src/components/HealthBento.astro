@@ -16,7 +16,7 @@
  * Side gutter is the site's own px-5/sm:px-8 rather than the Figma frame's
  * 64px, so this section aligns with every other section on the page.
  */
-import { getLang } from '../i18n';
+import { getLang, href } from '../i18n';
 
 const lang = getLang(Astro.url);
 const copy = {
@@ -46,11 +46,20 @@ const copy = {
   },
 }[lang];
 
-const tile = (i: number, img: string, span: string, tall = false) =>
-  ({ k: copy.tiles[i][0], d: copy.tiles[i][1], alt: copy.tiles[i][2], img, span, tall });
+// Every tile leads somewhere: the Journal article on that area where one
+// exists, the Health page otherwise, and "Other" straight to a conversation.
+const tile = (i: number, img: string, span: string, to: string, tall = false) =>
+  ({ k: copy.tiles[i][0], d: copy.tiles[i][1], alt: copy.tiles[i][2], img, span, tall, href: href(lang, to) });
 const rows = [
-  [tile(0, 'bento-preventive', 'lg:col-span-8', true), tile(1, 'bento-ageing', 'lg:col-span-4', true)],
-  [tile(2, 'bento-skin', 'lg:col-span-4'), tile(3, 'bento-regen', 'lg:col-span-4'), tile(4, 'bento-other', 'lg:col-span-4')],
+  [
+    tile(0, 'bento-preventive', 'lg:col-span-8', '/journal/health-screening-in-malaysia', true),
+    tile(1, 'bento-ageing', 'lg:col-span-4', '/journal/healthy-ageing-what-the-science-says', true),
+  ],
+  [
+    tile(2, 'bento-skin', 'lg:col-span-4', '/health'),
+    tile(3, 'bento-regen', 'lg:col-span-4', '/journal/what-is-regenerative-medicine'),
+    tile(4, 'bento-other', 'lg:col-span-4', '/contact'),
+  ],
 ];
 
 ---
@@ -67,8 +76,9 @@ const rows = [
     {rows.map((row, r) => (
       <div class={`grid gap-4 md:grid-cols-2 lg:grid-cols-12 ${r === 0 ? 'mt-14' : 'mt-4'}`}>
         {row.map((t) => (
-          <article
-            class={`${t.span} flex flex-col overflow-hidden`}
+          <a
+            href={t.href}
+            class={`${t.span} bento-tile group flex flex-col overflow-hidden`}
             style="background: var(--beige); border: 1px solid var(--hairline);"
             data-reveal
           >
@@ -77,13 +87,15 @@ const rows = [
               alt={t.alt}
               loading="lazy"
               decoding="async"
-              class={`w-full object-cover ${t.tall ? 'h-[258px]' : 'h-[200px]'}`}
+              class={`w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${t.tall ? 'h-[258px]' : 'h-[200px]'}`}
             />
-            <div class="flex flex-col gap-1.5 p-6">
-              <h3 class="text-[1.4rem] font-semibold leading-snug" style="color: var(--ink);">{t.k}</h3>
+            <div class="relative z-[1] flex flex-col gap-1.5 p-6" style="background: var(--beige);">
+              <h3 class="flex items-center justify-between gap-3 text-[1.4rem] font-semibold leading-snug transition-colors duration-200 group-hover:text-[var(--annot)]" style="color: var(--ink);">
+                {t.k}<span aria-hidden="true" class="text-[1rem] transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+              </h3>
               <p class="text-[0.875rem] leading-relaxed" style="color: var(--graphite);">{t.d}</p>
             </div>
-          </article>
+          </a>
         ))}
       </div>
     ))}

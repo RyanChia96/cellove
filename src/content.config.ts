@@ -18,6 +18,9 @@ const journal = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     image: z.string(),
+    /** One topic per post. Drives the Journal filters and "Keep reading".
+     *  Labels live in lib/journal.ts (TOPICS). */
+    topic: z.enum(['cellular', 'regenerative', 'absorption', 'prevention', 'evidence']).default('cellular'),
     imageAlt: z.string(),
     draft: z.boolean().default(false),
   }),

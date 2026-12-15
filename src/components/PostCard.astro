@@ -1,0 +1,65 @@
+---
+/**
+ * One Journal post as a card. Used by the Journal index, the homepage teaser
+ * and "Keep reading" under each article, so a post looks the same wherever
+ * it is listed.
+ *
+ *   feature  the lead story: image and text side by side from md up
+ *   default  image over text, for grids
+ *   compact  small thumbnail beside the title, for stacked lists
+ */
+import type { Card } from '../lib/journal';
+import { getLang } from '../i18n';
+
+interface Props {
+  card: Card;
+  variant?: 'feature' | 'default' | 'compact';
+  /** Heading level for the title, so each page keeps its own outline. */
+  level?: 2 | 3;
+  /** Lets the Journal filter show and hide this card by topic. */
+  filterable?: boolean;
+  eager?: boolean;
+}
+const { card: c, variant = 'default', level = 3, filterable = false, eager = false } = Astro.props;
+const readLabel = getLang(Astro.url) === 'zh' ? '阅读全文' : 'Read article';
+const H = level === 2 ? 'h2' : 'h3';
+const load = eager ? { fetchpriority: 'high' as const } : { loading: 'lazy' as const };
+---
+{variant === 'feature' ? (
+  <a href={c.href} class="post-card post-card--feature group" data-topic={filterable ? c.topic : undefined} data-reveal>
+    <div class="post-card__media">
+      <img src={c.img} alt={c.alt} {...load} decoding="async" width="1200" height="800" />
+    </div>
+    <div class="post-card__body">
+      <p class="post-card__meta">
+        <span class="topic-tag">{c.topicLabel}</span>
+        <time datetime={c.iso}>{c.date}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{c.meta}</span>
+      </p>
+      <H class="display post-card__title text-[1.9rem] sm:text-[2.3rem] lg:text-[2.6rem]">{c.k}</H>
+      <p class="post-card__dek text-[1.02rem]">{c.d}</p>
+      <span class="post-card__more" aria-hidden="true">{readLabel} &rarr;</span>
+    </div>
+  </a>
+) : variant === 'compact' ? (
+  <a href={c.href} class="post-card post-card--compact group" data-topic={filterable ? c.topic : undefined} data-reveal>
+    <img src={c.img} alt="" loading="lazy" decoding="async" width="240" height="160" />
+    <div>
+      <p class="post-card__meta"><span class="topic-tag">{c.topicLabel}</span><span>{c.meta}</span></p>
+      <H class="display post-card__title text-[1.15rem]">{c.k}</H>
+    </div>
+  </a>
+) : (
+  <a href={c.href} class="post-card group" data-topic={filterable ? c.topic : undefined} data-reveal>
+    <div class="post-card__media">
+      <img src={c.img} alt={c.alt} {...load} decoding="async" width="816" height="544" />
+    </div>
+    <p class="post-card__meta mt-5">
+      <span class="topic-tag">{c.topicLabel}</span>
+      <span>{c.meta}</span>
+    </p>
+    <H class="display post-card__title mt-3 text-[1.3rem]">{c.k}</H>
+    <p class="post-card__dek mt-2 text-[0.93rem]">{c.d}</p>
+  </a>
+)}

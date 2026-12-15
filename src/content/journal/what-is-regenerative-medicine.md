@@ -4,6 +4,7 @@ standfirst: Cell therapy, tissue engineering and the body's own repair systems, 
 description: What regenerative medicine is, the main approaches researchers are studying, what the evidence shows so far, and how to think about it in Malaysia.
 date: 2026-10-29T16:00:00+08:00
 image: /media/science-cellular.webp
+topic: regenerative
 imageAlt: A glass double helix suspended above folds of soft green silk.
 ---
 

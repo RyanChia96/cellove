@@ -1,29 +1,42 @@
 ---
 /**
- * Journal index. Card grid with pagination on the same row as the count,
- * matching Figma page 08.
+ * Journal index, redesigned December 2026.
  *
- * Real posts come from the journal collection (src/content/journal); the
- * remaining slots are "coming soon" placeholders. Pagination only renders
- * pages that exist, so it cannot advertise routes that 404.
+ * Replaces the full-width plaster band and the flat three-up grid with an
+ * editorial front page: a header with the topic filter, the newest post as a
+ * lead story, then the rest in a grid.
+ *
+ * The filter is progressive enhancement. Without JavaScript every post shows
+ * and the chips stay hidden, so nothing is ever unreachable. With it, a chip
+ * hides the cards of other topics and updates the URL (?topic=...) so a
+ * filtered view can be shared. Pagination only renders pages that exist, so
+ * it cannot advertise routes that 404.
  */
-import { getCards } from '../lib/journal';
+import PostCard from './PostCard.astro';
+import { getCards, TOPICS, TOPIC_ORDER } from '../lib/journal';
 import { getLang, href } from '../i18n';
 
 const { current = 1, total = 1 } = Astro.props;
 const lang = getLang(Astro.url);
 const { cards, count } = await getCards(Infinity, lang);
+const [lead, ...rest] = cards;
+// Only offer topics that have at least one post in this language.
+const topics = TOPIC_ORDER.filter((k) => cards.some((c) => c.topic === k));
 const t = {
   en: {
-    heading: 'The Cellove Journal.',
-    body: 'Plain explanations of how cellular health works, written to be understood rather than to impress.',
-    pages: 'Journal pages', next: 'Next', more: 'More writing is in preparation.',
+    eyebrow: 'The Cellove Journal',
+    heading: 'Plain explanations of how cellular health works.',
+    body: 'Written to be understood rather than to impress, with the evidence linked so you can check it yourself.',
+    filter: 'Filter by topic', all: 'All topics', latest: 'Latest',
+    pages: 'Journal pages', next: 'Next', empty: 'No articles on this topic yet.',
     count: (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`,
   },
   zh: {
-    heading: 'Cellove 健康专栏',
-    body: '用浅白的语言解释细胞健康如何运作。写来是为了让人看懂，而不是为了显得高深。',
-    pages: '专栏分页', next: '下一页', more: '更多文章正在准备中。',
+    eyebrow: 'Cellove 健康专栏',
+    heading: '用浅白的语言，​解释细胞健康如何运作。',
+    body: '写来是为了让人看懂，而不是为了显得高深。每篇都附上研究出处，方便您自行查证。',
+    filter: '按主题筛选', all: '全部主题', latest: '最新文章',
+    pages: '专栏分页', next: '下一页', empty: '这个主题暂时还没有文章。',
     count: (n: number) => `共 ${n} 篇文章`,
   },
 }[lang];
@@ -31,31 +44,39 @@ const t = {
 const pages = Array.from({ length: total }, (_, i) => i + 1);
 ---
 <section id="journal" class="ground-white">
-  <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:py-24">
-    <h1 class="display max-w-[16ch] text-[2.4rem] sm:text-[2.9rem]" data-reveal>{t.heading}</h1>
-    <p class="mt-6 max-w-[48ch] text-[1.02rem] leading-relaxed" data-reveal>
-      {t.body}
-    </p>
+  <div class="mx-auto max-w-[1440px] px-5 pt-14 pb-20 sm:px-8 lg:pt-20 lg:pb-24">
+    <header class="journal-head">
+      <div>
+        <p class="label" style="color: var(--label-gold);" data-reveal>{t.eyebrow}</p>
+        <h1 class="display mt-4 max-w-[20ch] text-[2.4rem] sm:text-[3rem] lg:text-[3.5rem]" data-reveal>{t.heading}</h1>
+        <p class="mt-5 max-w-[52ch] text-[1.04rem] leading-relaxed" data-reveal>{t.body}</p>
+      </div>
+      <p class="measure lg:text-right" data-reveal>{t.count(count)}</p>
+    </header>
 
-    <div class="mt-14 grid gap-8 md:grid-cols-3">
-      {cards.map((p) => (
-        <a href={p.href} class="group block" data-reveal>
-          <img
-            src={p.img}
-            alt={p.alt}
-            loading="lazy" decoding="async" width="816" height="448"
-            class="w-full object-cover"
-            style="aspect-ratio: 16 / 9; background: var(--beige);"
-          />
-          <p class="label mt-5">{p.meta}</p>
-          <h2 class="display mt-2 text-[1.35rem] transition-colors duration-200 group-hover:text-[var(--annot)]">{p.k}</h2>
-          <p class="mt-2 text-[0.93rem] leading-relaxed">{p.d}</p>
-        </a>
-      ))}
+    {topics.length > 1 && (
+      <div class="topic-filter mt-10" role="group" aria-label={t.filter} hidden data-topic-filter>
+        <button type="button" class="topic-chip" aria-pressed="true" data-topic-value="all">{t.all}</button>
+        {topics.map((k) => (
+          <button type="button" class="topic-chip" aria-pressed="false" data-topic-value={k}>{TOPICS[k][lang]}</button>
+        ))}
+      </div>
+    )}
+
+    {lead && (
+      <div class="mt-10 lg:mt-12" data-lead>
+        <p class="label mb-4" data-reveal>{t.latest}</p>
+        <PostCard card={lead} variant="feature" level={2} filterable eager />
+      </div>
+    )}
+
+    <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+      {rest.map((c) => <PostCard card={c} level={2} filterable />)}
     </div>
+    <p class="measure mt-10" hidden data-empty>{t.empty}</p>
 
-    <nav class="mt-6 flex flex-wrap items-center justify-between gap-5" aria-label={t.pages}>
-      {total > 1 ? (
+    {total > 1 && (
+      <nav class="mt-14 flex flex-wrap items-center gap-5" aria-label={t.pages}>
         <ul class="flex items-center gap-2">
           {pages.map((p) => (
             <li>
@@ -75,10 +96,44 @@ const pages = Array.from({ length: total }, (_, i) => i + 1);
             </li>
           )}
         </ul>
-      ) : (
-        <p class="measure">{t.more}</p>
-      )}
-      <p class="measure">{t.count(count)}</p>
-    </nav>
+      </nav>
+    )}
   </div>
 </section>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-topic-filter]');
+  if (bar) {
+    bar.hidden = false;
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-topic-value]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('#journal [data-topic]')];
+    const lead = document.querySelector<HTMLElement>('[data-lead]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+
+    const apply = (topic: string, remember: boolean) => {
+      const value = chips.some((c) => c.dataset.topicValue === topic) ? topic : 'all';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topicValue === value)));
+      let shown = 0;
+      cards.forEach((card) => {
+        const on = value === 'all' || card.dataset.topic === value;
+        card.hidden = !on;
+        // Cards revealed by a filter skip the scroll animation, or they
+        // would wait invisible for an observer that has already fired.
+        if (on) { card.classList.add('is-visible'); shown++; }
+      });
+      // Hide the "Latest" heading along with the lead story it labels.
+      if (lead) lead.hidden = !!lead.querySelector('[data-topic][hidden]');
+      if (empty) empty.hidden = shown > 0;
+      if (remember) {
+        const url = new URL(location.href);
+        if (value === 'all') url.searchParams.delete('topic');
+        else url.searchParams.set('topic', value);
+        history.replaceState(null, '', url);
+      }
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.topicValue ?? 'all', true)));
+    const initial = new URLSearchParams(location.search).get('topic');
+    if (initial) apply(initial, false);
+  }
+</script>

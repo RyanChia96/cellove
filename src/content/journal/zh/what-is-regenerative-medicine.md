@@ -4,6 +4,7 @@ standfirst: 细胞疗法、组织工程与身体自身的修复系统，不带�
 description: 再生医学是什么、研究人员正在研究的主要方向、目前的证据显示了什么，以及在马来西亚应如何看待它。
 date: 2026-10-29T16:00:00+08:00
 image: /media/science-cellular.webp
+topic: regenerative
 imageAlt: 悬浮在柔软绿色丝绸褶皱上方的一条玻璃双螺旋。
 ---
 

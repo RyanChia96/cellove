@@ -5,12 +5,23 @@
  * layout pads the top of every page except the homepage, whose hero runs
  * underneath it.
  *
+ * Tone: over the homepage hero the pill is dark glass with white type. On
+ * every paper page, and on the homepage once the hero has scrolled away, it
+ * turns light (frosted sheet, ink type, the gold logo). The old dark pill
+ * read as a muddy grey smear over the beige pages.
+ *
  * Items point at real routes rather than on-page anchors, because the site
  * is six pages now, not one. "Why Cellove" is the exception: it is Section 2
  * of the homepage, so it stays an anchor.
  */
 import { Icon } from 'astro-icon/components';
 import { getLang, href, twinPath } from '../i18n';
+
+interface Props {
+  /** The page's first section runs under the nav (the homepage hero). */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
 
 const lang = getLang(Astro.url);
 const t = {
@@ -36,11 +47,14 @@ const sw = {
 ---
 <header class="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-5 lg:top-[43px] lg:px-[67px]">
   <nav
+    data-tone={overlay ? 'dark' : 'light'}
+    data-overlay={overlay ? '' : undefined}
     class="nav-pill pointer-events-auto relative mx-auto flex h-14 max-w-[1306px] items-center justify-between gap-6 rounded-full pr-2 pl-5 lg:h-[63px] lg:pr-3 lg:pl-6"
     aria-label="Primary"
   >
     <a href={href(lang, '/')} class="flex shrink-0 items-center" aria-label={t.home}>
-      <img src="/media/logo-white.svg" alt="Cellove Wellness" width="149" height="36" class="h-8 w-auto lg:h-9" />
+      <img src="/media/logo-white.svg" alt="Cellove Wellness" width="149" height="36" class="nav-logo nav-logo--dark h-8 w-auto lg:h-9" />
+      <img src="/media/logo-cellove.svg" alt="" aria-hidden="true" width="149" height="36" class="nav-logo nav-logo--light h-8 w-auto lg:h-9" />
     </a>
 
     <ul class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 lg:flex">
@@ -48,8 +62,7 @@ const sw = {
         <li>
           <a
             href={l.href}
-            class="whitespace-nowrap text-[0.875rem] transition-opacity duration-200 hover:opacity-70"
-            style="color: #fff;"
+            class="nav-link whitespace-nowrap text-[0.875rem] transition-opacity duration-200 hover:opacity-70"
           >{l.label}</a>
         </li>
       ))}
@@ -61,19 +74,16 @@ const sw = {
         hreflang={sw.hreflang}
         lang={sw.hreflang}
         aria-label={sw.aria}
-        class="whitespace-nowrap rounded-full px-3 py-2 text-[0.85rem] transition-opacity duration-200 hover:opacity-70"
-        style="color: #fff; border: 1px solid rgba(255,255,255,0.3);"
+        class="nav-ghost whitespace-nowrap rounded-full px-3 py-2 text-[0.85rem] transition-opacity duration-200 hover:opacity-70"
       >{sw.label}</a>
       <a
         href={href(lang, '/contact')}
-        class="hidden whitespace-nowrap rounded-full px-[22px] py-2.5 text-[0.875rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] md:inline-block"
-        style="background: #fff; color: var(--ink);"
+        class="nav-cta hidden whitespace-nowrap rounded-full px-[22px] py-2.5 text-[0.875rem] font-medium transition-transform duration-200 hover:-translate-y-px active:scale-[0.98] md:inline-block"
       >{t.contact}</a>
       <button
         type="button"
         id="navToggle"
-        class="grid h-10 w-10 place-items-center rounded-full lg:hidden"
-        style="border: 1px solid rgba(255,255,255,0.3); color: #fff;"
+        class="nav-ghost grid h-10 w-10 place-items-center rounded-full lg:hidden"
         aria-expanded="false"
         aria-controls="navPanel"
         aria-label={t.open}
@@ -85,21 +95,34 @@ const sw = {
     </div>
   </nav>
 
-  <div id="navPanel" hidden class="nav-pill pointer-events-auto mx-auto mt-2 max-w-[1306px] rounded-3xl lg:hidden">
+  <div id="navPanel" hidden data-tone={overlay ? 'dark' : 'light'} class="nav-pill pointer-events-auto mx-auto mt-2 max-w-[1306px] rounded-3xl lg:hidden">
     <ul class="flex flex-col px-5 py-3">
       {links.map((l) => (
         <li>
-          <a href={l.href} class="block py-3 text-[0.95rem]" style="color: #fff; border-bottom: 1px solid rgba(255,255,255,0.14);">{l.label}</a>
+          <a href={l.href} class="nav-link nav-panel-link block py-3 text-[0.95rem]">{l.label}</a>
         </li>
       ))}
       <li class="pt-4 pb-2">
-        <a href={href(lang, '/contact')} class="block rounded-full px-5 py-3 text-center text-[0.9rem] font-medium" style="background: #fff; color: var(--ink);">{t.contact}</a>
+        <a href={href(lang, '/contact')} class="nav-cta block rounded-full px-5 py-3 text-center text-[0.9rem] font-medium">{t.contact}</a>
       </li>
     </ul>
   </div>
 </header>
 
 <script>
+  // On the homepage the nav starts dark over the hero and turns light once
+  // the hero is mostly out of view.
+  const navEl = document.querySelector<HTMLElement>('.nav-pill[data-overlay]');
+  const hero = document.querySelector('#main > :first-child');
+  if (navEl && hero && 'IntersectionObserver' in window) {
+    const tone = (t: string) =>
+      document.querySelectorAll<HTMLElement>('.nav-pill').forEach((el) => (el.dataset.tone = t));
+    new IntersectionObserver(
+      ([e]) => tone(e.isIntersecting ? 'dark' : 'light'),
+      { rootMargin: '-90px 0px 0px 0px', threshold: 0 }
+    ).observe(hero);
+  }
+
   const btn = document.getElementById('navToggle');
   const panel = document.getElementById('navPanel');
   btn?.addEventListener('click', () => {

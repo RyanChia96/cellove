@@ -4,6 +4,7 @@ standfirst: 您怎么知道该相信什么？
 description: 接受一个健康说法之前值得问的五个问题，从有什么证据支持，到其他研究人员是否证实了相同的结果。
 date: 2026-10-29T12:00:00+08:00
 image: /media/post-five-questions.webp
+topic: evidence
 imageAlt: 温暖阳光下，一个黄铜放大镜放在一本摊开的空白笔记本上。
 ---
 

@@ -4,6 +4,7 @@ standfirst: 研究对安全性怎么说、为什么产品与给药途径很重�
 description: 研究对外泌体疗法安全性的看法、静脉注射、局部注射与外用的差别，以及在马来西亚开始疗程前应向医疗提供者询问什么。
 date: 2026-10-29T17:00:00+08:00
 image: /media/post-exosomes.webp
+topic: regenerative
 imageAlt: 温暖光线中，细小的半透明球体漂浮在两个柔和的圆形之间。
 ---
 
