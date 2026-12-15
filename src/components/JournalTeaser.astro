@@ -34,7 +34,7 @@ const t = {
 
     {/* Lead story beside a short stacked list: the newest post gets room to
         breathe, the next three stay one glance away. */}
-    <div class="mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+    <div class="journal-teaser mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
       {lead && <PostCard card={lead} variant="feature" />}
       {rest.length > 0 && (
         <div class="self-center">

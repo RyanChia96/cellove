@@ -641,6 +641,13 @@ figure.fig figcaption {
 }
 .post-card--compact .post-card__title { margin-top: 0.4rem; line-height: 1.3; }
 
+/* On the homepage the lead story shares the row with the short list, so it
+   stacks image over text at every width rather than splitting again. */
+@media (min-width: 1024px) {
+  .journal-teaser .post-card--feature { grid-template-columns: 1fr; gap: 1.75rem; }
+  .journal-teaser .post-card--feature .post-card__media img { aspect-ratio: 16 / 9; }
+}
+
 .journal-head { display: grid; gap: 1.5rem; }
 @media (min-width: 1024px) {
   .journal-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
