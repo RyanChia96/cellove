@@ -1,13 +1,13 @@
 ---
 title: "Stem Cell Therapy in Malaysia: What It Is and What to Ask"
 standfirst: A plain guide to the science, the regulation and the questions worth asking before you choose a clinic.
-description: What stem cell therapy is, how it is regulated in Malaysia, what the evidence shows, and the questions to ask before choosing a clinic.
+description: A plain guide to stem cells in Malaysia. What stem cell therapy is, how it is regulated, what the evidence shows and what to ask a clinic.
 date: 2026-10-29T15:00:00+08:00
 image: /media/science-regenerative.webp
 imageAlt: A single drop of clear serum resting on the inside of a wrist in soft peach light.
 ---
 
-Stem cell therapy is one of the most searched health topics in Malaysia. It is also one of the most confusing.
+Search for "stem cell Malaysia" and you will find clinics, products, research and personal stories side by side. It is hard to tell them apart.
 
 Some of what you read is careful science. Some of it is marketing that borrows the language of science.
 
