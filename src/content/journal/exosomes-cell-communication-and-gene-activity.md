@@ -1,7 +1,7 @@
 ---
-title: Can Exosomes Help Repair Cells and Influence Our Genes?
+title: "What Are Exosomes? Cell Repair and Gene Activity Explained"
 standfirst: How cellular communication and DNA methylation are opening new possibilities in regenerative science.
-description: What exosomes are, how researchers are studying their role in cellular communication and DNA methylation, and what the clinical evidence does and does not show.
+description: What exosomes are, how they differ from stem cells, how they carry signals between cells, and what the clinical evidence does and does not show.
 date: 2026-10-29T14:00:00+08:00
 image: /media/post-exosomes.webp
 topic: regenerative
@@ -16,7 +16,7 @@ These microscopic messengers may offer new possibilities for supporting cellular
 
 But how do they work, and what makes them scientifically interesting?
 
-## Exosomes: Tiny Messengers With Powerful Potential
+## What Are Exosomes?
 
 Exosomes are small extracellular vesicles released by cells. They carry biological materials such as proteins, lipids and RNA, allowing cells to communicate with one another.
 
@@ -27,6 +27,15 @@ When these packages reach another cell, their contents may influence how that ce
 This ability to influence the behaviour of recipient cells is one reason exosomes are being investigated in regenerative medicine.
 
 The exciting possibility is not simply replacing damaged cells, but influencing how existing cells respond and function.
+
+## Exosomes vs Stem Cells: What Is the Difference?
+
+The two are often mentioned together, but they are not the same thing.
+
+- **Stem cells are living cells.** They can renew themselves and, under the right conditions, develop into more specialised cells.
+- **Exosomes are not cells.** They are particles that cells release, including stem cells. They cannot divide or become new tissue. What they can do is carry signals.
+
+The evidence differs too. Some stem cell procedures, such as blood-forming stem cell transplants, are established in hospitals. Exosome-based treatments are at an earlier stage of research. For more on stem cells, see [Stem Cell Therapy in Malaysia: What It Is and What to Ask](/journal/stem-cell-therapy-in-malaysia).
 
 ## Can Exosomes Help Repair Cells?
 
@@ -79,7 +88,7 @@ A 2024 systematic review examined 21 clinical reports involving extracellular-ve
 
 This is an important distinction: research involving extracellular vesicles is progressing, but the evidence for one application cannot automatically be applied to every exosome product or treatment.
 
-We look at safety, product quality and regulation in more detail in [Is Exosome Therapy Safe? What to Know in Malaysia](/journal/is-exosome-therapy-safe).
+We look at safety, product quality and regulation in more detail in [Exosome Therapy in Malaysia: Is It Safe?](/journal/is-exosome-therapy-safe).
 
 ## A New Perspective on Cellular Wellness
 

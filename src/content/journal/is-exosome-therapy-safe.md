@@ -1,5 +1,5 @@
 ---
-title: "Is Exosome Therapy Safe? What to Know in Malaysia"
+title: "Exosome Therapy in Malaysia: Is It Safe?"
 standfirst: What the research says about safety, why the product and route matter, and the questions worth asking first.
 description: What the research says about exosome therapy safety, how IV, injected and topical use differ, and what to ask a provider in Malaysia before you begin.
 date: 2026-10-29T17:00:00+08:00

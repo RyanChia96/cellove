@@ -42,7 +42,7 @@ We explore this area in more depth in [Stem Cell Therapy in Malaysia: What It Is
 
 Rather than giving the cells themselves, some approaches use what cells produce. Exosomes, tiny vesicles cells use to communicate, are one example under active study.
 
-You can read more in [Can Exosomes Help Repair Cells and Influence Our Genes?](/journal/exosomes-cell-communication-and-gene-activity)
+You can read more in [What Are Exosomes? Cell Repair and Gene Activity Explained](/journal/exosomes-cell-communication-and-gene-activity)
 
 ### Tissue Engineering
 
@@ -73,7 +73,7 @@ Not all cell regeneration depends on advanced therapy. Your body's own repair sy
 - **Physical activity**, which affects circulation, muscle and bone.
 - **Avoiding smoking and excess alcohol**, both of which place stress on cells and tissues.
 
-These habits are not a substitute for medical care. But they form the foundation any regenerative approach builds upon. We cover them in [Be Healthy At A Cellular Level](/journal/be-healthy-at-a-cellular-level).
+These habits are not a substitute for medical care. But they form the foundation any regenerative approach builds upon. We cover them in [Cellular Aging: What It Is and How to Support Your Cells](/journal/be-healthy-at-a-cellular-level).
 
 ## Regenerative Medicine in Malaysia
 
