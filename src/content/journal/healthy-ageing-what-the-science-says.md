@@ -35,7 +35,7 @@ An influential scientific review groups these into twelve "hallmarks of ageing".
 
 These hallmarks are a research framework, not a checklist of things to treat. Most of the evidence comes from laboratory and animal studies, and researchers are still working out which changes cause ageing and which are consequences of it.
 
-So be cautious with any product that claims to target a hallmark directly. A plausible mechanism is a reason to study something, not proof that it helps people. We explain more about how cells work in [Be Healthy at a Cellular Level](/journal/be-healthy-at-a-cellular-level).
+So be cautious with any product that claims to target a hallmark directly. A plausible mechanism is a reason to study something, not proof that it helps people. We look at what is known about cellular ageing in [Cellular Aging: What It Is and How to Support Your Cells](/journal/be-healthy-at-a-cellular-level).
 
 ## What Has the Strongest Evidence?
 
