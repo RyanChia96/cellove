@@ -69,7 +69,11 @@ The same product is not equally suitable for every route. A doctor should be abl
 
 Exosome therapy is now offered by a growing number of clinics in Malaysia, including in Kuala Lumpur and Petaling Jaya.
 
-Products intended as medical treatments would generally be expected to fall under the National Pharmaceutical Regulatory Agency's framework for biological products. Skincare products listing exosome-derived ingredients may instead be notified as cosmetics, which involves a much lighter level of review than a medicine.
+Regulation here is less settled than for cell therapy. The National Pharmaceutical Regulatory Agency (NPRA) has a framework for cell and gene therapy products, but its September 2025 guidance lists extracellular vesicles, the family that includes exosomes, as not included in it. So "it follows the cell therapy rules" is not an answer. Ask which rules the product does fall under, and whether it is registered.
+
+<p class="study">Read the guidance: <a href="https://www.npra.gov.my/index.php/en/guideline-bio/1527314-guidance-document-and-guidelines-for-registration-of-cell-and-gene-therapy-products-cgtps-in-malaysia-2.html" target="_blank" rel="noopener noreferrer">NPRA: Guidance Document and Guidelines for Registration of Cell and Gene Therapy Products in Malaysia</a></p>
+
+Skincare products listing exosome-derived ingredients may instead be notified as cosmetics, which involves a much lighter level of review than a medicine.
 
 Private clinics must also be licensed under the Private Healthcare Facilities and Services Act 1998, and doctors must be registered with the Malaysian Medical Council.
 

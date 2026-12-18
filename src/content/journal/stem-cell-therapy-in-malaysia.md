@@ -84,6 +84,22 @@ Be cautious of anyone who promises a cure, guarantees results, pressures you to 
 
 For a general framework on weighing any health claim, see [Five Questions to Ask Before Believing Any Health Claim](/journal/five-questions-before-believing-a-health-claim).
 
+## Frequently Asked Questions
+
+### Is stem cell therapy legal in Malaysia?
+
+Yes, within the rules. Some uses are established, such as blood-forming stem cell transplants given in hospitals.
+
+For other uses, what applies depends on the product. Under NPRA's September 2025 guidance, cells that are grown in a laboratory, changed, or used for a different job in the body count as higher-risk products. They must be registered with NPRA or used within an approved clinical trial. Lower-risk uses, such as a person's own cells that are only minimally processed, are not registered as products, but the clinic and doctor must still be licensed and registered.
+
+The same guidance says cell therapy products for general well-being, anti-ageing or rejuvenation are not allowed, unless they are for a medical purpose and supported by clinical studies.
+
+So "is it legal?" has a more useful version: is this particular product, for this particular use, offered within those rules? A provider should be able to answer that. This is general information, not legal advice.
+
+### Can I come to Malaysia for stem cell therapy?
+
+The same rules apply whether you live here or are visiting. Ask the same questions, and ask for written records of what you received so your own doctor at home can follow up.
+
 ## Our Perspective
 
 At Cellove Wellness, we believe stem cell science deserves both curiosity and caution.

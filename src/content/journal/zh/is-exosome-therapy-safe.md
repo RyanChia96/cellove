@@ -69,7 +69,11 @@ imageAlt: 温暖光线中，细小的半透明球体漂浮在两个柔和的圆�
 
 马来西亚越来越多诊所提供外泌体疗法，包括吉隆坡和八打灵再也一带。
 
-作为医疗用途的产品，一般预期会纳入国家药剂监管局（NPRA）对生物制品的监管框架。而列出外泌体衍生成分的护肤品，则可能以化妆品身份申报，其审查程度远比药品宽松。
+与细胞疗法相比，这方面的监管还不够明确。国家药剂监管局（NPRA）设有细胞与基因治疗产品的监管框架，但其 2025 年 9 月的指引把细胞外囊泡（外泌体所属的家族）列为不包括在内。因此，“它遵循细胞疗法的规定”并不算是答案。请问清楚产品究竟适用哪些规定，以及是否已经注册。
+
+<p class="study">阅读指引（英文）：<a href="https://www.npra.gov.my/index.php/en/guideline-bio/1527314-guidance-document-and-guidelines-for-registration-of-cell-and-gene-therapy-products-cgtps-in-malaysia-2.html" target="_blank" rel="noopener noreferrer">NPRA: Guidance Document and Guidelines for Registration of Cell and Gene Therapy Products in Malaysia</a></p>
+
+列出外泌体衍生成分的护肤品，则可能以化妆品身份申报，其审查程度远比药品宽松。
 
 私人诊所也必须依据《1998年私人医疗设施与服务法令》取得执照，医生则必须在马来西亚医药理事会（MMC）注册。
 
