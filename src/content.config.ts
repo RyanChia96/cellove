@@ -19,6 +19,10 @@ const journal = defineCollection({
     date: z.coerce.date(),
     image: z.string(),
     imageAlt: z.string(),
+    /** One patient's results. The post must end with its own medical
+     *  disclaimer (<p class="disclaimer">), which replaces the general note.
+     *  Kept out of the homepage teaser, which sits right under Testimonials. */
+    testimonial: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

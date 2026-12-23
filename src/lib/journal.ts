@@ -49,8 +49,8 @@ export type Card = { k: string; d: string; meta: string; img: string; href: stri
 
 const PLACEHOLDERS: Card[] = [];
 
-export async function getCards(limit = Infinity, lang: Lang = 'en'): Promise<{ cards: Card[]; count: number }> {
-  const posts = await getPosts(lang);
+export async function getCards(limit = Infinity, lang: Lang = 'en', testimonials = true): Promise<{ cards: Card[]; count: number }> {
+  const posts = (await getPosts(lang)).filter((p) => testimonials || !p.data.testimonial);
   const prefix = lang === 'zh' ? '/zh' : '';
   const real: Card[] = posts.map((p) => ({
     k: p.data.title.replace(/[.。]$/, ''),

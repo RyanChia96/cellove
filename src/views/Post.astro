@@ -15,7 +15,7 @@ import { getLang, href, HTML_LANG } from '../i18n';
 const { post } = Astro.props as { post: Post };
 const lang = getLang(Astro.url);
 const { Content } = await render(post);
-const { title, standfirst, description, date, image, imageAlt } = post.data;
+const { title, standfirst, description, date, image, imageAlt, testimonial } = post.data;
 const plain = title.replace(/[.。]$/, '');
 const t = {
   en: {
@@ -50,7 +50,9 @@ const schema = [articleSchema({ url, title: plain, description, date, image, lan
     </header>
 
     <div class="ground-white">
-      <div class="mx-auto max-w-[1100px] px-5 sm:px-8">
+      {/* Before/after covers are cropped from the posters, about 800px wide,
+          so they stay at reading width to keep them sharp. */}
+      <div class:list={['mx-auto px-5 sm:px-8', testimonial ? 'max-w-[50rem]' : 'max-w-[1100px]']}>
         <img
           src={image} alt={imageAlt}
           fetchpriority="high" decoding="async" width="1600" height="800"
@@ -65,7 +67,7 @@ const schema = [articleSchema({ url, title: plain, description, date, image, lan
         <div class="article-prose mx-auto max-w-[46rem]">
           <Content />
 
-          <p class="article-note">{t.note}</p>
+          {!testimonial && <p class="article-note">{t.note}</p>}
         </div>
       </div>
     </div>
