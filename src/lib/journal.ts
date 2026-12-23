@@ -49,13 +49,14 @@ export type Card = { k: string; d: string; meta: string; img: string; href: stri
 
 const PLACEHOLDERS: Card[] = [];
 
-export async function getCards(limit = Infinity, lang: Lang = 'en', testimonials = true): Promise<{ cards: Card[]; count: number }> {
-  const posts = (await getPosts(lang)).filter((p) => testimonials || !p.data.testimonial);
+export async function getCards(limit = Infinity, lang: Lang = 'en'): Promise<{ cards: Card[]; count: number }> {
+  const posts = await getPosts(lang);
   const prefix = lang === 'zh' ? '/zh' : '';
   const real: Card[] = posts.map((p) => ({
     k: p.data.title.replace(/[.。]$/, ''),
     d: p.data.description,
-    meta: readTime(p),
+    // Non-breaking spaces, so a narrow card never splits "5" from "min read".
+    meta: `${formatDate(p.data.date, lang)} · ${readTime(p).replace(/ /g, '\u00a0')}`,
     img: p.data.image,
     href: `${prefix}/journal/${postSlug(p)}`,
     alt: p.data.imageAlt,
